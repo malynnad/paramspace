@@ -8,7 +8,7 @@ window.POSTS = [
     tag: "设计资源",
     date: "2026-12-15",
     minutes: 5,
-    tone: ["#1b1b20", "#0d0d0f"],
+    tone: ["#ff6a00", "#0d0d0f"],
     excerpt: "MicroKit UI 是一套专注微交互的开源 UI 片段库，全部采用 MIT 协议，个人、商业项目均可免费使用，主打精致细腻的交互动效，专门用来提升界面细节质感",
     body: `      <p>需要一些精致的小 UI 点缀页面，MicroKit UI 是一个很不错的灵感来源。它定位是面向开发者的微交互素材站，除了现成组件库之外，还自带一个 Beta 版可视化动画编排 Studio。可以像搭积木一样，选择触发事件、动作序列，自由组合点击、按压、悬停等行为，最后直接导出代码。即便编排很方便，产出的代码依然要结合项目规范校验调整，不建议直接上线。</p>
 
@@ -33,7 +33,7 @@ window.POSTS = [
 
       <div class="links">
        <a href="https://microkit.co/" target="_blank" rel="noopener">官网 · microkit.co</a>
-       <a href="hhttps://github.com/henriquegpb/microkit" target="_blank" rel="noopener">GitHub</a>
+       <a href="https://github.com/henriquegpb/microkit" target="_blank" rel="noopener">GitHub · henriquegpb/microkit</a>
       </div>
     `
   },
@@ -44,7 +44,7 @@ window.POSTS = [
     title: "Uiverse",
     tag: "设计资源",
     date: "2026-12-14",
-    minutes: 5,
+    minutes: 3,
     tone: ["#1b1b20", "#0d0d0f"],
     excerpt: "Uiverse 是一个**社区驱动的开源免费 UI 组件片段库**，它汇集全球设计师、开发者上传的界面小组件，**无需安装包，直接复制代码片段粘贴到项目即可使用**，全部基于 MIT 协议，个人、商业项目都可以免费使用。",
     body: `
@@ -82,181 +82,203 @@ window.POSTS = [
     slug: "artcraft",
     img: "assets/artcraft.jpg",
     stack: "Rust",
-    title: "ArtCraft：17 个用 Rust 写的开源创作软件，不要订阅",
+    title: "ArtCraft",
     tag: "开发工具",
     date: "2026-12-13",
-    minutes: 7,
+    minutes: 5,
     tone: ["#242421", "#101010"],
-    excerpt: "图像、矢量、视频、PDF、动效、排版、界面设计、CAD、表格——一个团队把 Adobe 那套全家桶用 Rust 重做了一遍，免费开源。",
-    body: `
-      <p>提到设计软件，默认答案总是那几家订阅制巨头。ArtCraft 给出的方案有点粗粝但很直接：十七个原生应用，全部开源、全部免费，用 Rust 写成，覆盖从修图到排版的大半日常需求。</p>
+    excerpt: "ArtCraft 一整套创作办公工具全部开源免费，图像、矢量、视频、PDF、动效、排版、界面设计、CAD、表格等等，不收取任何订阅费用，免费开源。",
+    body: `<p>市面上专业创作软件大多采用订阅模式，长期使用成本不低。ArtCraft 是一套完全使用 Rust 原生编写的工具集，一口气做了十七款应用，覆盖图像、视频、音频、CAD、办公文档等场景。没有 Electron、不套网页壳，编译为真正的本地桌面程序，同时多数应用还支持 WebAssembly，可以直接在浏览器内运行。</p>
+  <p>整套项目目前还处在早期开发阶段，部分功能尚不完善，适合体验尝鲜，重要生产场景建议谨慎评估。</p>
 
-      <h3>十七个应用，一个启动器</h3>
-      <p>清单读起来像一张「创作软件目录」：图像编辑、矢量插画、视频剪辑、摄影处理、PDF、动态图形、2D 动画、页面排版、界面设计、3D 贴图绘制、程序化材质、文字处理、音频、演示文稿、CAD 和电子表格。</p>
-      <p>它们通过一个 Launcher 安装和管理，macOS、Windows、Linux 都有，不需要订阅，也不绑定账号。</p>
+  <h3>核心特色</h3>
 
-      <h3>为什么值得关注</h3>
-      <ul>
-        <li><strong>原生性能。</strong>Rust 写成的桌面程序，不是套壳网页，启动和拖拽素材都更跟手。</li>
-        <li><strong>数据在自己机器上。</strong>没有云端强制同步，文件就是文件。</li>
-        <li><strong>开源可改。</strong>代码在 GitHub 上，格式与插件都能自己动手。</li>
-        <li><strong>还有 Studio。</strong>需要 AI 生图、生视频时，官方的 Studio 是另一条入口。</li>
-      </ul>
+  <ul>
+    <li><strong>纯 Rust 原生开发。</strong>全部从零实现，不基于现有开源软件二次封装，无 Electron，占用资源更低，跨平台支持 macOS、Windows、Linux。</li>
+    <li><strong>全品类工具覆盖。</strong>包含修图、矢量绘图、视频剪辑、照片处理、PDF工具、动效合成、2D动画、排版、UI设计、3D纹理绘制、材质节点、音频工作站、文字处理、幻灯片、CAD制图、电子表格等十七款应用。</li>
+    <li><strong>统一启动器管理。</strong>提供 ArtCraft Launcher，可以一键批量安装、更新全部工具，每个应用也可以单独下载安装包。</li>
+    <li><strong>本地优先。</strong>文件全部在本机处理，不强制云端上传；同时支持 CLI、MCP 协议，方便对接自动化与AI Agent调用。</li>
+    <li><strong>开源免费。</strong>源码全部公开，无订阅，允许自由编译、学习使用，部分工具可直接在浏览器打开网页版体验。</li>
+  </ul>
 
-      <blockquote><p>它的野心不是「做一个更好的 Photoshop」，而是把整套创作工具从订阅制里拿出来。</p></blockquote>
+  <h3>套件介绍</h3>
 
-      <h3>适合谁</h3>
-      <p>想摆脱订阅、愿意接受稍早期软件的人；Linux 上找不到趁手设计工具的人；以及想研究一个成熟 Rust 桌面应用怎么写的人。</p>
+  <p>这套工具对标很多商业付费软件：PhotoCraft 图像编辑器、VectorCraft矢量绘图、FilmCraft视频剪辑、LightCraft照片RAW处理、PdfCraft PDF工作台、EffectCraft动态特效合成、AniCraft二维动画、DesignCraft排版出版、FigCraft界面原型、TextureCraft三维纹理绘制、MaterialCraft节点材质、SoundCraft音频编辑、WordCraft文字处理、DeckCraft演示文稿、CADCraft计算机绘图、GridCraft电子表格，外加 Craft Anything 软件构建工具。</p>
+  <p>工具的交互逻辑尽量贴近主流商业软件的操作习惯，老用户不需要重新学习大量操作逻辑。部分应用还处于 Alpha 早期版本，功能完整度各不相同。</p>
 
-      <div class="links">
-        <a href="https://getartcraft.com" target="_blank" rel="noopener">官网 · getartcraft.com</a>
-      </div>
-    `
+  <h3>使用方法</h3>
+
+  <ol>
+    <li>前往官网或者GitHub下载，可选择完整 Launcher，也可以单独下载某一款应用的安装包。</li>
+    <li>支持桌面端安装运行，部分工具可以直接打开网页版体验，无需下载客户端。</li>
+    <li>安装后即可直接打开对应工具进行创作；Launcher 可以统一管理版本更新。</li>
+    <li>因为项目尚在快速迭代，正式重要工作前，做好文件备份。</li>
+  </ol>
+
+  
+
+  <div class="links">
+    <a href="https://getartcraft.com" target="_blank" rel="noopener">官网 · getartcraft.com</a>
+    <a href="https://github.com/storytold/artcraft" target="_blank" rel="noopener">GitHub · storytold/artcraft</a>
+  </div>`
   },
   {
     slug: "uidesign-tips",
     img: "assets/uidesign.jpg",
     stack: "Web",
-    title: "UI Design Tips：给开发者的界面审美补课",
+    title: "UI Design Tips",
     tag: "设计资源",
     date: "2026-12-12",
     minutes: 5,
     tone: ["#2a2431", "#120f16"],
-    excerpt: "用成对的「之前 / 之后」示例讲界面细节：间距、层级、表单、按钮状态，还有整页落地页拆解。",
-    body: `
-      <p>很多开发者能写出功能完整的界面，却说不清为什么它「看起来差点意思」。UI Design Tips 做的就是把这层直觉拆成可执行的规则。</p>
-      <p>作者 Jim Raptis 同时做了 MagicPattern 和 BrandBird，这个站更像他的设计笔记：每条建议都配一张对比图，左边是常见错误，右边是改法。</p>
+    excerpt: "想快速修正界面里的常见问题？这个站点用对错对比示意图，把UI/UX实操技巧讲得通俗易懂。",
+    body: `<p>很多设计理论文档文字冗长，看完还是不知道实际界面该怎么改。uidesign.tips 由设计师 Jim Raptis 维护，把大量实战验证过的UI、UX经验整理出来。每一条技巧都配正误对照示意图，直观展示错误做法与优化后的效果，适合设计师和前端开发者快速查漏补缺。站点同时包含案例拆解博客，会对真实产品落地页做完整的UX复盘分析。</p>
 
-      <h3>内容长什么样</h3>
-      <ul>
-        <li><strong>UI 细节。</strong>表单、输入框、按钮状态、留白、对齐、阴影与层级，都是能立刻套用的具体做法。</li>
-        <li><strong>UX 思路。</strong>信息优先级、引导、空状态这些容易被忽略的部分。</li>
-        <li><strong>落地页拆解。</strong>拿真实产品页逐段分析，为什么这样排版、这样写文案。</li>
-        <li><strong>素材。</strong>站内还提供 300+ 组渐变，可以直接拿去用。</li>
-      </ul>
+  <h3>核心特色</h3>
 
-      <blockquote><p>它不教你「有品味」，它教你「这个间距为什么是 24 而不是 16」。</p></blockquote>
+  <ul>
+    <li><strong>正误对比示例。</strong>每条技巧都配有「错误❌—优化✅」示意图，不用读大段文字，一眼看懂问题和修改方向。</li>
+    <li><strong>内容偏向实战落地。</strong>全部来自真实产品项目，覆盖组件细节、视觉层级、表单、弹窗、着陆页等高频场景，不是空泛设计理论。</li>
+    <li><strong>两大内容板块。</strong>分为UI细节技巧和UX体验技巧；同时附带博客，包含产品页面拆解、样式素材合集。</li>
+    <li><strong>零门槛查阅。</strong>网页直接浏览，无需注册登录，适合做设计评审、界面自查的时候快速翻阅参考。</li>
+  </ul>
 
-      <h3>适合谁</h3>
-      <p>没有设计搭档的前端、独立开发者、以及做个人项目时想让页面更体面的人。配合 AI 生成代码一起用效果最好：结构交给模型，细节按这里的规则收。</p>
+  <h3>内容介绍</h3>
 
-      <div class="links">
-        <a href="https://www.uidesign.tips" target="_blank" rel="noopener">官网 · uidesign.tips</a>
-      </div>
-    `
+  <p>UI部分主要讲对齐、排版层级、按钮操作区分、删除弹窗、空状态、菜单导航、表单细节等组件层面的实操要点。UX部分偏向转化与用户心理，包含社会证明、引导话术、定价展示、权限提示、引导流程等产品体验思路。博客栏目还会做大量知名产品着陆页拆解，附带Figma、CSS样式素材下载，拿来就能直接参考复用。</p>
+  <p>站点适合当作自查清单，发现界面有不对劲的地方，可以过来对照查找对应的优化思路。</p>
+
+  <h3>使用方法</h3>
+
+  <ol>
+    <li>打开网站浏览技巧合集，按标签筛选布局、表单、弹窗、导航等对应主题。</li>
+    <li>查看正误对比示意图，理解问题根源与优化方案。</li>
+    <li>博客栏目可以阅读产品案例拆解，获取可复用的样式素材。</li>
+    <li>做评审、改原型、写页面时，当作参考清单对照自己的界面。</li>
+  </ol>
+
+ 
+ 
+  <div class="links">
+    <a href="https://www.uidesign.tips" target="_blank" rel="noopener">官网 · uidesign.tips</a>
+  </div>`
   },
   {
     slug: "manga-million",
     img: "assets/manga.jpg",
-    stack: "官方漫画",
-    title: "MANGA MILLION：集英社的官方免费漫画，还有简中版",
+    stack: "Manga",
+    title: "MANGA MILLION",
     tag: "内容",
     date: "2026-12-11",
-    minutes: 4,
+    minutes: 3,
     tone: ["#2c1f22", "#120c0d"],
-    excerpt: "集英社作品，官方版。免费阅读，支持多语言。",
-    body: `
-      <p>MANGA MILLION（百万漫画）是集英社自己的免费漫画平台：作品由版权方直接上架，官方翻译，读者不用付费也不需要账号就能看部分章节。</p>
+    excerpt: "集英社为纪念创立100周年推出的限时项目，无需注册，面向全球免费开放海量官方翻译漫画。",
+    body: `<p>MANGA MILLION 是集英社推出的限时全球漫画阅读项目，计划开放至2027年12月末。平台集结大量自家经典漫画，提供上百种语言的专业译本，不用注册账号就可以直接阅读。该服务主要面向海外读者，日本本土仅可访问少量内容。</p>
 
-      <h3>为什么值得收藏</h3>
-      <ul>
-        <li><strong>正版且免费。</strong>不是试读几页那种，平台会持续放出可读章节。</li>
-        <li><strong>多语言。</strong>支持简体中文、繁体中文、英语、日语等。</li>
-        <li><strong>作品列表好用。</strong>按类型、连载状态和热度浏览，新作和经典都在同一个入口。</li>
-        <li><strong>官方阅读器。</strong>翻页和画质比大多数第三方站稳定。</li>
-      </ul>
+  <h3>核心特色</h3>
 
-      <blockquote><p>看正版这件事，终于不需要额外付出「找资源」的成本了。</p></blockquote>
+  <ul>
+    <li><strong>限时免费、免注册。</strong>不需要登录、注册，打开网页即可阅读，项目有明确结束时间，并非永久服务。</li>
+    <li><strong>超百种语言专业翻译。</strong>全部译文由职业译者完成，提供官方品质译本，不少作品是首次对外多语言翻译。</li>
+    <li><strong>体量庞大。</strong>合计约400部作品，总篇幅接近100万页，作品会陆续分批上线更新。</li>
+    <li><strong>多题材覆盖。</strong>少年漫、少女漫、青年漫等多种题材同时收录，不局限单一热门品类。</li>
+  </ul>
 
-      <h3>适合谁</h3>
-      <p>想看正版日漫又不想被广告和弹窗折磨的人；以及想用原版漫画练日语的人——同一部作品切个语言就能对照读。</p>
+  <h3>内容介绍</h3>
 
-      <div class="links">
-        <a href="https://mangamillion.shueisha.co.jp/zh-CN/manga-list" target="_blank" rel="noopener">漫画列表 · 简体中文</a>
-      </div>
-    `
+  <p>平台收录集英社大量代表性漫画，包含《海贼王》《火影忍者》《间谍过家家》《我推的孩子》《NANA》等全球高人气作品，同时也上架不少相对小众的老作品。作品题材丰富，热血、恋爱、历史、悬疑类型都有。</p>
+  <p>站点提供简体中文版本界面，方便国内读者浏览。注意这是纪念性质的限时活动平台，不等同于日常连载平台，以存量漫画内容为主，不会同步更新最新连载章节。</p>
+
+
+  <div class="links">
+    <a href="https://mangamillion.shueisha.co.jp/zh-CN/manga-list" target="_blank" rel="noopener">官网 · mangamillion.shueisha.co.jp</a>
+  </div>`
   },
   {
     slug: "html2web",
     img: "assets/html2web.jpg",
     stack: "Vue",
-    title: "HTML2WEB：把一段 HTML 粘进去，换一个能发出去的链接",
+    title: "HTML2WEB",
     tag: "开发工具",
     date: "2026-12-10",
-    minutes: 4,
+    minutes: 3,
     tone: ["#1c2a24", "#0b1210"],
-    excerpt: "写完一个组件或一个小页面，不想为它建仓库、配 CI、买域名？粘贴代码，直接生成可访问的分享链接。",
-    body: `
-      <p>有些东西不值得为它走一遍完整发布流程：一个按钮的动效、一个落地页草稿、一段别人要看的 HTML。HTML2WEB 把这件事压缩成两步——粘贴、拿链接。</p>
+    excerpt: "写好的HTML页面不想折腾服务器与部署流程，HTML2WEB可以直接粘贴代码，快速生成公开访问链接。",
+    body: `<p>很多时候做Demo、小页面、AI生成的网页，只是需要临时对外分享，并不想配置服务器、域名与打包部署。HTML2WEB主打极简的静态网页托管，直接粘贴代码或者拖拽项目文件夹，就能完成发布，很适合做创意验证、教学演示、原型分享。</p>
 
-      <h3>怎么用</h3>
-      <p>打开站点，把 HTML（含 style 与 script）贴进编辑器，生成一个 html2web.com/s/xxxx 的地址，发给任何人都能直接打开。</p>
+  <h3>核心特色</h3>
 
-      <h3>它适合的场景</h3>
-      <ul>
-        <li><strong>给同事看效果。</strong>不用截图，也不用让对方拉代码跑起来。</li>
-        <li><strong>做 A/B 方案。</strong>两个版本各生成一个链接，直接对比。</li>
-        <li><strong>临时演示页。</strong>几分钟做出来的东西，不值得为它部署一整套工程。</li>
-      </ul>
+  <ul>
+    <li><strong>多方式上传。</strong>支持直接粘贴完整HTML代码，也可以拖拽上传文件/文件夹，Vite、Vue、React构建后的前端产物也能上传，单包上限10MB。</li>
+    <li><strong>即时预览。</strong>代码输入之后页面实时渲染，可以边修改边看效果，支持全屏预览。</li>
+    <li><strong>快速分享。</strong>发布后直接生成访问链接与二维码，电脑手机都可以正常打开，还支持下载源码、定向修改项目。</li>
+    <li><strong>多种上传途径。</strong>除网页端操作外，会员还支持CLI命令行上传，也可对接WorkBuddy实现AI自动生成并上传页面。</li>
+  </ul>
 
-      <blockquote><p>分享一个页面，不该比写这个页面更麻烦。</p></blockquote>
+  <h3>内容介绍</h3>
 
-      <h3>注意</h3>
-      <p>这类工具适合一次性、公开的静态内容。涉及接口密钥、内部数据或需要长期维护的项目，还是走正规部署。链接也别当作长期存档，重要东西自己留一份源码。</p>
+  <p>平台不只是单纯的代码托管，还提供应用专题、精选小工具、案例发现板块，沉淀各类可复用的HTML方案。不管是个人写的小Demo、AI生成的网页、教学演示案例，还是简单活动落地页，都可以放到这里。平台面向静态前端资源，不支持后端服务运行，适合轻量作品的展示与分发。</p>
 
-      <div class="links">
-        <a href="https://html2web.com" target="_blank" rel="noopener">官网 · html2web.com</a>
-      </div>
-    `
+  <div class="links">
+    <a href="https://html2web.com" target="_blank" rel="noopener">官网 · html2web.com</a>
+  </div>`
   },
   {
     slug: "magpie",
     img: "assets/magpie.jpg",
     stack: "Go",
-    title: "magpie：把 Claude Code、Codex、Gemini CLI 收进同一个模型开关",
+    title: "magpie",
     tag: "AI 工具",
     date: "2026-12-13",
-    minutes: 7,
+    minutes: 6,
     tone: ["#26303f", "#111721"],
-    excerpt: "一个常驻菜单栏的本地网关，让你在任意编码智能体里换模型、换供应商，而不用手改七八份配置文件。",
-    body: `
-      <p>同时用 Claude Code、Codex、Gemini CLI 的人都会遇到同一个麻烦：每个工具都有自己的配置文件、自己的模型字段、自己的供应商写法。想换一个模型，就要挨个去翻 <code>~/.claude</code>、<code>~/.codex</code> 这些目录。</p>
-      <p>magpie 把这个动作收了回来。它常驻在菜单栏，在本地 <code>127.0.0.1:3425</code> 跑一个网关，由你统一选择模型和供应商，剩下的配置改写交给它。</p>
+    excerpt: "Claude Code、Codex、Gemini CLI、OpenCode、Cursor CLI、Copilot CLI。每个都自带登录方式，也各绑一份额度。你在 Claude Code 里开了 Claude Max，在 Codex 里开了 ChatGPT Pro，又贴了个 GLM 的 Coding Plan——结果就是四个工具、四份额度，互相看不见，谁先撞限额全看运气。magpie 只做一件事：把这层墙拆掉。",
+    body: `<p>本质是一个跑在 <code>127.0.0.1:3425</code> 的本地网关。Codex 只会说 OpenAI 的协议，Claude Code 只会说 Anthropic 的，Gemini CLI 又有自己的一套——magpie 三种都会说，并且双向互转，流式输出、工具调用、推理过程都不丢。于是任何 Agent 都能用任何厂商的模型。</p>
 
-      <h3>它是怎么工作的</h3>
-      <p>magpie 本身不替你调用模型，它做的是两件事：在本地起一个转发网关，以及把「你选中的模型」写进各个智能体自己的配置文件。所以下一次你在终端里启动 Claude Code，用的就是刚刚选的那个模型。</p>
-      <p>API Key 只留在你自己的机器上，转发也在本地完成。对天天和 key 打交道的人来说，这一点比功能更重要。</p>
+  <p>你在某个 CLI 里登录过的账号，它直接当供应商收下，不用复制粘贴；按密钥卖的 Coding Plan 也只要粘一次。之后每个套餐里的每个模型，都会出现在每个 Agent 的选择器里。</p>
 
-      <h3>几个值得注意的设计</h3>
-      <ul>
-        <li><strong>一处分发。</strong>Claude Code、Codex、Gemini CLI 这类终端智能体被放在同一个面板里，切换模型不用再记各家字段名。</li>
-        <li><strong>纯 Go 实现。</strong>单二进制、启动即用，没有 Node 运行时那套依赖链，菜单栏常驻也不占资源。</li>
-        <li><strong>配置可回退。</strong>它改的是本地文件，不接管你的账号体系，出问题时删掉配置就能回到原样。</li>
-        <li><strong>MIT 协议。</strong>想接一个新的模型厂商或新的智能体，加一段适配代码就行。</li>
-      </ul>
+  <h3>核心特色</h3>
 
-      <blockquote><p>它解决的不是「哪个模型更强」，而是「换模型这件事本身的摩擦」。</p></blockquote>
+  <ul>
+    <li><strong>套餐互通。</strong>给 Claude Code 买的订阅，Codex 也能拿来用；给 Codex 买的 ChatGPT 订阅，Claude Code 一样能调；Copilot 席位也不再只属于 VS Code。</li>
+    <li><strong>路由组。</strong>所有套餐挂到同一个名字下，Agent 只认这一个名字，由 magpie 挑谁来接。一个额度快用完或者被限流，下一个自动顶上，你的 Agent 看不到报错。</li>
+    <li><strong>分 Agent 配模型。</strong>菜单栏里谁在用哪个模型一眼看清，点一下就换。它只改配置文件里你动的那一项，注释缩进都留着，想换回原生模型也能原样恢复。</li>
+    <li><strong>智能路由。</strong>按意图分：每轮先问一次小而快的模型，“简单提问”给 DeepSeek Flash，“改测试”给 GLM；按顺序分：最先重置的账号先用，余额耗尽的歇半小时，被限流的按厂商给的时长跳过，出错的逐次退避，并在报错到达 Agent 之前换号重试。</li>
+    <li><strong>本地脱敏。</strong>请求离开电脑前，把密钥、token、邮箱换成占位符，回来再换回真值；Agent 执行的命令里仍是真钥匙，厂商一个也看不到。原始值只在内存里。</li>
+    <li><strong>近七十个供应商预设。</strong>主流厂商、中转服务、本地 Ollama 都覆盖。它会主动问厂商有哪些模型，所以今早刚发布的那个，下次刷新就出现在选择器里。</li>
+    <li><strong>按 Agent 记用量。</strong>每个 Agent、每个模型的 token、缓存命中、费用分开算。</li>
+  </ul>
 
-      <h3>上手</h3>
-      <p>从 GitHub Releases 下载对应的安装包，启动后它会读取你现有的智能体配置。选好模型，回到终端重新开一个会话即可生效——注意是「下一次会话」，已经跑着的进程不会中途换模型。</p>
+  <h3>使用方法</h3>
 
-      <h3>适合谁</h3>
-      <p>如果你只用一个智能体、一个模型，magpie 的价值不大；但如果你手里有好几家的额度，或者经常在不同任务之间切换「便宜的模型干粗活、贵的模型做难活」，它省下的是每天十几次翻配置文件的时间。</p>
+  <ol>
+    <li>下载客户端（macOS 12+、Windows 10+、Linux 都有），或者跑一行安装脚本：<code>curl -fsSL https://usemagpie.ai/install.sh | sh</code>。</li>
+    <li>添加供应商。预设基本只要有密钥：<code>magpie provider add deepseek sk-…</code>。</li>
+    <li>给 Agent 换模型：<code>magpie claude moonshot/kimi-k3</code>，或者在菜单栏里点选。</li>
+    <li>想共用额度就建一个路由组，让 Agent 指向 <code>group/你的名字</code>，剩下的交给它调度。</li>
+  </ol>
 
-      <div class="links">
-        <a href="https://github.com/yetone/magpie" target="_blank" rel="noopener">GitHub · yetone/magpie</a>
-        <a href="https://magpieai.cc" target="_blank" rel="noopener">项目介绍站</a>
-      </div>
-    `
+  <pre><code>magpie group add opus models=claude/claude-opus-5-5,copilot/claude-opus-5.5 routing=order
+magpie claude group/opus</code></pre>
+
+  <p>免费开源，MIT 协议，Mac 版约 50 MB，用系统 WebView，没有 Electron。凡是能设 base URL 的客户端都能接——<code>OPENAI_BASE_URL</code>、<code>ANTHROPIC_BASE_URL</code>、<code>GOOGLE_GEMINI_BASE_URL</code>，改一下就行。</p>
+
+  <p>顺带一句：magpie 只管调度，不管某家的订阅怎么用才算合规矩，跨工具调用的边界还是得看各家服务条款。</p>
+
+
+  <div class="links">
+    <a href="https://usemagpie.ai/zh/" target="_blank" rel="noopener">官网 · usemagpie.ai</a>
+    <a href="https://github.com/yetone/magpie" target="_blank" rel="noopener">GitHub · yetone/magpie</a>
+  </div>`
   },
   {
     slug: "pagekin",
     img: "assets/pagekin.jpg",
     stack: "TypeScript",
-    title: "Pagekin：把长篇小说的写作流程，拆成一条可执行的流水线",
+    title: "Pagekin",
     tag: "AI 工具",
     date: "2026-12-10",
-    minutes: 8,
+    minutes: 4,
     tone: ["#3d2f2a", "#1c1411"],
     excerpt: "免费开源的桌面写作软件，用章节蓝图、人物时间线和伏笔追踪，让 AI 参与写作但不替你决定故事。",
     body: `
@@ -292,161 +314,168 @@ window.POSTS = [
     slug: "homedroid",
     img: "assets/homedroid.jpg",
     stack: "Android · Web",
-    title: "Homedroid：让抽屉里那台旧安卓手机，变成家里的服务器",
+    title: "Homedroid",
     tag: "自托管",
     date: "2026-12-06",
     minutes: 6,
     tone: ["#1f3a33", "#0e1c18"],
     excerpt: "一个 APK 加一个网页面板，不用 root、不用 Termux，就能把旧手机变成文件服务器、相册备份盘和小型应用主机。",
-    body: `
-      <p>家里总有一两台换下来的安卓手机，性能其实不差，只是没人用。Homedroid 的想法很直接：让它去当服务器。</p>
-      <p>部署方式是装一个 APK，然后在浏览器里打开 <code>homedroid.local:8800</code> 的网页面板。不需要 root，也不需要先装 Termux 折腾一堆命令行。</p>
+    body: `<p>很多人手里都有淘汰下来的旧安卓手机，硬件尚可却没有合适用途。Homedroid是一款开源安卓应用，不需要Root权限、也不用安装Termux，直接通过APK安装，就可以在手机内部运行Alpine Linux环境。配合网页管理面板，就可以跑各类自托管服务，充当NAS、媒体服务器、轻量Web主机。项目要求安卓8.0及以上，部分高级功能需要64位设备支持。</p>
 
-      <h3>能拿它做什么</h3>
-      <ul>
-        <li><strong>局域网文件服务器。</strong>把手机变成家里的 NAS，电脑、平板、电视在同一网络下直接访问文件。</li>
-        <li><strong>相册自动备份。</strong>照片从手机回到「另一台手机」，不经过任何云盘。</li>
-        <li><strong>媒体中心。</strong>跑 Jellyfin 这类轻量服务，客厅里看电影不用开电脑。</li>
-        <li><strong>小型团队工具。</strong>给几个人的内网挂一个仪表盘、内部页面，够用且几乎不花钱。</li>
-      </ul>
+  <h3>核心特色</h3>
 
-      <h3>它最舒服的地方是「没有后台」</h3>
-      <p>传统的自托管方案默认你要有一台 24 小时开机的 PC 或者一台 NAS，电费和噪音都算成本。手机本身就是低功耗设备，插上电就能长期挂着。</p>
-      <p>另一个加分项是隐私姿态：没有账号、没有统计、没有崩溃上报。作者的描述是「没有我们这台服务器」，因为确实没有。</p>
+  <ul>
+    <li><strong>免Root免Termux。</strong>普通APK安装，依靠内置proot运行Linux环境，不用修改手机系统，普通用户即可上手。</li>
+    <li><strong>完整Web管理面板。</strong>浏览器访问即可完成全部管理工作，监控硬件状态、安装服务、文件管理、网络配置全部在网页内完成。</li>
+    <li><strong>丰富预制服务模块。</strong>内置大量常用自托管服务，一键安装，不用手动处理复杂部署流程。</li>
+    <li><strong>隐私优先无数据收集。</strong>无遥测、无账号系统，不会上传你的设备与文件数据，仅在开启对应功能时才对外联网。</li>
+    <li><strong>多手机集群管理。</strong>支持多台安卓设备组成集群，在同一个控制面板统一管理多台手机上运行的服务。</li>
+  </ul>
 
-      <blockquote><p>自托管最贵的从来不是软件，是那台必须一直开着的机器。</p></blockquote>
+  <h3>内容介绍</h3>
 
-      <h3>动手前要知道的</h3>
-      <p>要求 Android 8 及以上。长期插电使用要注意电池鼓包和散热，最好放在通风处，能设置充电上限就更稳妥。它面向的是局域网场景，别急着把端口映射到公网——真要外网访问，记得走内网穿透并加认证。</p>
+  <p>可以部署的服务覆盖很多家用场景：Jellyfin影音媒体库、Immich照片备份、qBittorrent下载工具、HomeAssistant智能家居网关、AdGuardHome广告过滤；同时支持SSH/SFTP文件共享、静态网站部署、GitHub项目自动部署、本地大模型llama‑cpp；还具备网络唤醒、IPC网络摄像头、Wi‑Fi代理中继等附加工具。</p>
+  <p>同时附带一些实用桌面辅助功能，可将手机充当无线摄像头、自定义宏按键面板。需要注意安卓系统电池与后台限制，长期作为服务器使用，需要关闭对应APP的电池优化，避免系统杀掉后台进程。</p>
 
-      <h3>适合谁</h3>
-      <p>想体验自托管、又不想先买一台 NAS 的人；或者手上正好有闲置手机、只需要一个能存文件的小服务的人。</p>
+  <h3>使用方法</h3>
+  <ol>
+    <li>从 GitHub Releases 下载适配手机架构的 APK，正常安装到安卓设备。</li>
+    <li>打开 Homedroid，点击启动服务器，记下面板访问地址与登录密码，按提示放开后台运行、关闭电池限制。</li>
+    <li>在同一局域网内的电脑浏览器打开 Web 控制面板，按需安装各类服务。</li>
+  </ol>
 
-      <div class="links">
-        <a href="https://homedroid.seltiv.com" target="_blank" rel="noopener">官网 · homedroid.seltiv.com</a>
-        <a href="https://github.com/sudiptacmd/homedroid" target="_blank" rel="noopener">GitHub · sudiptacmd/homedroid</a>
-      </div>
-    `
+  <h4>搭建媒体服务器（Jellyfin）</h4>
+  <ol>
+    <li>在网页面板找到 Jellyfin 模块，一键安装并启动，默认端口 8096。</li>
+    <li>准备媒体文件：可以使用手机内置存储、SD 卡、外接 U 盘，或者通过 SFTP 上传影片。</li>
+    <li>访问 Jellyfin 页面，初始化账号，新建影片、剧集媒体库，指向存放视频的目录，等待自动刮削元数据。</li>
+    <li>局域网内其他设备打开 Jellyfin 客户端或者网页，即可播放；也可以搭配 Tailscale / Cloudflare Tunnel 实现外网访问。</li>
+    <li>长期运行建议手机持续供电，留意温度，部分机型支持硬件转码。</li>
+  </ol>
+
+  <div class="links">
+    <a href="https://homedroid.seltiv.com" target="_blank" rel="noopener">官网 · homedroid.seltiv.com</a>
+    <a href="https://github.com/sudiptacmd/homedroid" target="_blank" rel="noopener">GitHub · sudiptacmd/homedroid</a>
+  </div>`
   },
   {
     slug: "kubai-icons",
     img: "assets/kubai.jpg",
     stack: "React · SVG",
-    title: "Kubai Icons：五千多个会动的图标，每个都知道自己该怎么动",
+    title: "Kubai Icons",
     tag: "设计资源",
     date: "2026-12-02",
     minutes: 5,
     tone: ["#33284a", "#171122"],
-    excerpt: "开源图标库里少见的思路：动效是图标本身的一部分，而不是你事后硬加上去的 transition。",
-    body: `
-      <p>图标库大多长得差不多：一套静态 SVG，几种线宽，配一张搜索页。Kubai Icons 多给了一样东西——每个图标自带一段动效，鼠标悬停或点击时才播放。</p>
-      <p>不是那种统一缩放的 hover 效果，而是根据图标本身的语义设计动作：该转的转，该弹的弹。</p>
+    excerpt: "一套支持多框架的开源动态图标，鼠标悬浮就会播放动画，MIT协议，个人与商业项目均可免费使用。",
+    body: `<p>普通图标库大多只有静态图形，Kubai Icons主打交互动效，每一枚图标都内置悬停动画。除了分层、双色样式，还新增24网格的线条版本，适配前端主流框架，同时可以直接导出SVG资源，网站还附带AI绘图技能，可生成同风格的新图标。</p>
 
-      <h3>规模与授权</h3>
-      <p>目前收录了 5,000 多个图标，MIT 协议，个人和商用都免费。可以用 npm 安装，官方提供了 React、Vue、Svelte、SwiftUI、Solid、原生 JS 和纯 SVG 等多种接法。</p>
+  <h3>核心特色</h3>
 
-      <h3>几个做得比较讲究的细节</h3>
-      <ul>
-        <li><strong>三种绘制风格。</strong>Layered（分层）、Two-tone（双色）、Line（线性）。线性版基于 24 网格重绘，描边宽度可以在 0.25 到 3 之间调。</li>
-        <li><strong>颜色从一个 accent 派生。</strong>给定一个主色，整套图标的明暗层次自动协调，不用逐个调。</li>
-        <li><strong>状态徽标。</strong>常见状态（已导入、同步中之类）直接提供带 badge 的变体。</li>
-        <li><strong>按需加载。</strong>每个图标是独立的 ES module，单个压缩后约 0.9 KB。</li>
-        <li><strong>尊重 reduced motion。</strong>系统开启减弱动效时，动画自动停下。</li>
-      </ul>
+  <ul>
+    <li><strong>内置交互动画。</strong>图标在hover、点击时自动播放动画，同时尊重系统的减弱动效设置。</li>
+    <li><strong>多框架完整支持。</strong>适配 React、Vue、Svelte、Solid、SwiftUI，也提供原生SVG、Web Component无框架版本，支持Tree‑Shaking按需引入。</li>
+    <li><strong>多风格变体。</strong>提供分层、双色、线条、实色等多种样式，线条粗细可自由调节，支持徽章状态变体。</li>
+    <li><strong>色彩派生机制。</strong>全部色调基于单一主色生成，可以跟随项目主题色、currentColor自动适配。</li>
+    <li><strong>AI辅助扩展。</strong>内置Agent技能，可让AI直接生成同设计语言的全新图标，补齐项目需要的缺失图标。</li>
+    <li><strong>MIT开源协议。</strong>可用于个人、商业产品，提供npm包、CDN、单文件SVG多种获取途径。</li>
+  </ul>
 
-      <blockquote><p>好的图标动效不是装饰，它让「点了会发生什么」这件事在点之前就说清楚了。</p></blockquote>
+  <h3>内容介绍</h3>
 
-      <h3>还有一个 Agent Skill</h3>
-      <p>官方提供了一个 skill，可以让你在 AI 编程助手里直接按同一套风格生成新图标。对「差一个图标但找不到合适的」这种场景，比自己去画要快。</p>
+  <p>库内拥有数千枚图标，覆盖通用UI、文件、社交、状态、设备等常见场景。官网可以在线预览动效、调整颜色、复制对应框架的代码片段，也支持下载SVG/PNG文件。每个图标都是独立ES模块，只导入用到的图标，不会把全部资源打包进项目。</p>
+  <p>既有适合前端开发的组件包，也可以导出静态图标给设计工具使用；如果现有图标无法满足需求，可以调用配套Agent技能，生成风格统一的新增图标。</p>
 
-      <h3>适合谁</h3>
-      <p>正在做产品界面、希望细节有质感但不想引入一整套动画库的人。也适合个人站点——几个会动的图标，比一堆渐变更能留下印象。</p>
+  <h3>使用方法</h3>
+  <ol>
+    <li>打开官网浏览图标库，预览悬停动画效果，筛选需要的图标，调整颜色、线条样式。</li>
+    <li>复制对应技术栈的代码片段，或者下载SVG/PNG静态文件。</li>
+    <li>项目中安装对应npm包，按需导入图标组件；无构建环境可直接使用CDN引入Web Component。</li>
+    <li>如缺少所需图标，可使用配套Agent技能，生成同风格的自定义图标。</li>
+  </ol>
 
-      <div class="links">
-        <a href="https://icons.kubai.design" target="_blank" rel="noopener">官网 · icons.kubai.design</a>
-        <a href="https://github.com/kubai087/kubai-icons" target="_blank" rel="noopener">GitHub · kubai087/kubai-icons</a>
-      </div>
-    `
+  <div class="links">
+    <a href="https://icons.kubai.design" target="_blank" rel="noopener">官网 · icons.kubai.design</a>
+    <a href="https://github.com/kubai087/kubai-icons" target="_blank" rel="noopener">GitHub · kubai087/kubai‑icons</a>
+  </div>`
   },
   {
     slug: "stylekit",
     img: "assets/stylekit.jpg",
     stack: "Next.js",
-    title: "StyleKit：给 AI 生成的网页，先定一个风格再开工",
+    title: "StyleKit",
     tag: "设计资源",
     date: "2026-11-26",
-    minutes: 6,
+    minutes: 3,
     tone: ["#402a22", "#1d1210"],
-    excerpt: "154 种网页设计风格的可视化库：看效果、抄提示词、接进 Agent，让「AI 味」的页面有点自己的样子。",
-    body: `
-      <p>用 AI 生成页面最挫败的地方不是它不会写代码，而是它默认只有一种审美：紫色渐变、圆角卡片、居中的大标题。十个页面出来像同一个人做的。</p>
-      <p>StyleKit 想解决的就是这一步——在动手之前，先给页面定一个明确的风格。</p>
+    excerpt: "154 种网页设计风格的可视化库：看效果、抄提示词、接入 Agent，StyleKit让视觉风格转化成可执行的设计规则，让AI输出的界面保持统一的设计语言。",
+    body: `<p>很多AI编码工具直接生成的页面总是偏向通用模板，很难做出差异化的视觉效果。StyleKit是开源的网页UI风格库，专门面向Cursor、Claude Code、v0这类AI编码助手。它不只是风格灵感图库，而是把配色、排版、组件约束整理成设计Token、AI规则与组件配方，可以直接复制导出给AI，用来约束生成页面的外观。支持中英文，MIT开源协议。</p>
 
-      <h3>它是什么</h3>
-      <p>一个开源的网页与 UI 设计风格库。收录了 150 多种风格、80 多种动画和 40 多套模板，每一种都能实时预览，也能直接复制对应的提示词。</p>
-      <p>风格不是抽象的名字，而是具体的视觉规则：新野兽派用黑色粗边框和硬阴影，编辑杂志风用衬线标题配大留白，便当盒布局用大小不一的卡片组织信息，还有新拟物、杂志网格、铅笔手绘、蒸汽朋克这些明显的分支。</p>
+  <h3>核心特色</h3>
 
-      <h3>三种用法</h3>
-      <ul>
-        <li><strong>当灵感板。</strong>按场景浏览——SaaS、Dashboard、作品集、博客、品牌营销、创意表达，先看再选。</li>
-        <li><strong>当提示词库。</strong>选中一种风格，把描述直接贴给模型，比说「做得高级一点」有效得多。</li>
-        <li><strong>接进 Agent。</strong>把风格接入你的编程助手，在对话里组合布局、动画和交互，让多页保持同一种视觉语言。</li>
-      </ul>
+  <ul>
+    <li><strong>面向AI工作流。</strong>输出可直接粘贴给AI编码工具的规则文件，支持 .cursorrules、.clinerules，避免AI生成时风格跑偏。</li>
+    <li><strong>完整设计约束。</strong>每一套风格附带设计Token，包含颜色、字体、间距、圆角、阴影，明确允许与禁止使用的CSS类。</li>
+    <li><strong>丰富风格素材。</strong>内置一百多种视觉风格、动画方案、页面模板，覆盖新野兽派、便当盒网格、杂志排版、新拟物、韩式极简等。</li>
+    <li><strong>组件配方。</strong>提供对应风格下按钮、卡片、表单等Tailwind/React组件示例，可以直接复用。</li>
+    <li><strong>按业务场景分类。</strong>区分SaaS后台、作品集、博客、营销页面、创意展示等场景，快速筛选适配项目的风格。</li>
+  </ul>
 
-      <blockquote><p>「好看」很难被描述，但「新野兽派 + 杂志网格」可以被描述。</p></blockquote>
+  <h3>内容介绍</h3>
 
-      <h3>为什么值得收藏</h3>
-      <p>它的价值不在风格数量，而在于把「设计决策」提前了。先选风格，再让 AI 写结构，最后微调——顺序反过来，就会陷入无止境地改颜色和圆角。</p>
-      <p>项目本身也是开源的，源码在 GitHub 上，可以自己部署一份当内部规范库。</p>
+  <p>平台内容分为视觉风格、布局模式、动画效果三大类。每种风格都带有预览样例、设计理念、适用业务场景。除了直接复制提示词，也可以导出shadcn主题配置。适合做落地页、管理后台、作品集页面。注意它是设计约束参考，AI最终输出仍然需要人工校验、调整后再投入生产。</p>
 
-      <h3>适合谁</h3>
-      <p>用 AI 写页面但总觉得「差点意思」的人；需要给团队统一视觉调性的前端；以及想快速试不同方向的独立开发者。</p>
+  <h3>使用方法</h3>
+  <ol>
+    <li>浏览风格目录，根据项目场景挑选合适的UI风格，在线预览效果。</li>
+    <li>导出对应的AI规则、设计Token或者提示词片段。</li>
+    <li>将规则粘贴到AI编码助手的规则文件或者对话上下文。</li>
+    <li>让AI基于这套约束生成页面与组件，生成后人工复核代码与视觉表现。</li>
+  </ol>
 
-      <div class="links">
-        <a href="https://www.stylekit.top/zh" target="_blank" rel="noopener">官网 · stylekit.top</a>
-        <a href="https://github.com/AnxForever/stylekit" target="_blank" rel="noopener">GitHub · AnxForever/stylekit</a>
-      </div>
-    `
+  <div class="links">
+    <a href="https://www.stylekit.top/zh" target="_blank" rel="noopener">官网 · stylekit.top</a>
+    <a href="https://github.com/StyleKitUI/stylekit" target="_blank" rel="noopener">GitHub · StyleKitUI/stylekit</a>
+  </div>`
   },
   {
     slug: "react-bits",
     img: "assets/reactbits.jpg",
     stack: "React · TS",
-    title: "React Bits：221 个能直接装进项目的动画组件",
+    title: "React Bits",
     tag: "前端",
     date: "2026-11-19",
-    minutes: 5,
+    minutes: 6,
     tone: ["#1e3247", "#0d1723"],
-    excerpt: "做 landing page 想要高级动效，又不想从 shader 开始写起？这个库把常见的「惊艳效果」都做成了可调参数的组件。",
-    body: `
-      <p>一个页面让人记住，往往不是因为文案，而是某个细节：标题后面缓慢流动的渐变波浪，鼠标划过时炸开的像素轨迹，或者随滚动漂浮的光斑。</p>
-      <p>这些东西自己写并不难，难的是为了一个 hero 区域去啃 WebGL 和 shader。React Bits 把它们做成了开箱可用的 React 组件。</p>
+    excerpt: "一套主打创意动效的 React 组件库，类似 shadcn 的分发模式，直接把源码拷贝进项目，无第三方运行依赖。",
+    body: `<p>想要给落地页、产品页面增加出彩的视觉动画，但不想自己编写复杂的 shader、交互动画，React Bits 是很不错的选择。它提供大量开箱即用的动画背景、文字动效、光标特效、交互组件，采用源码分发模式，通过 shadcn 风格的 CLI 将组件源码下载到本地项目，不会引入整体 npm 包。同时配套多个浏览器可视化创作工具，还针对 Cursor、Claude Code 等AI编码工具做了适配。项目分为免费版与付费 Pro 增强版本。</p>
 
-      <h3>里面有什么</h3>
-      <p>221 个动画组件与背景，覆盖文本动画、交互效果、背景、页面切换几类。名字也比较直观：Gradient Waves、Dot Field、Line Waves、Blob Cursor、Soft Aurora、Magnet Lines、Antigravity、Ballpit、Pixel Trail、Magic Rings。</p>
+  <h3>核心特色</h3>
 
-      <h3>怎么用</h3>
-      <p>走的是 shadcn 的 registry 路线，一条命令把源码拉进你的项目，而不是新增一个黑盒依赖：</p>
-      <pre><code>npx shadcn@latest add @react-bits/GradientWaves-TS-TW</code></pre>
-      <p>拉进来之后就是一个普通组件文件，参数直接写在 props 里——颜色、振幅、速度、光照角度都能调，也能让 AI 助手按你的品牌色改一版。</p>
+  <ul>
+    <li><strong>源码分发无依赖。</strong>使用 CLI 命令把组件源码复制到项目，不引入运行时依赖，支持 Next.js、Vite、Astro、Remix。</li>
+    <li><strong>多技术栈变体。</strong>每个组件同时提供四种版本：JS‑CSS、JS‑Tailwind、TS‑CSS、TS‑Tailwind，按需选用。</li>
+    <li><strong>丰富创意动效。</strong>涵盖粒子、波纹、极光、流体光标、渐变背景、文字动画、3D 相关特效，很多组件使用 shader 实现视觉效果。</li>
+    <li><strong>AI友好。</strong>提供可直接喂给AI的提示词、llms.txt、MCP支持，AI编码助手可以直接安装调用组件。</li>
+    <li><strong>内置网页创作工具。</strong>包含背景编辑器、产品截图生成、材质Logo设计、纹理处理、音效工具，直接浏览器内调试导出资源。</li>
+    <li><strong>有官方跨框架移植版本。</strong>除React外，还有 Vue Bits、Svelte Bits、Solid Bits。</li>
+  </ul>
 
-      <h3>几个实用的点</h3>
-      <ul>
-        <li><strong>源码进项目。</strong>不是 npm 包黑盒，改起来没有心理负担，也不会因为上游升级而被动。</li>
-        <li><strong>有可视化调参。</strong>官网提供 Background Studio 之类的工具，边拖边看，满意了再复制参数。</li>
-        <li><strong>支持 TS 与 Tailwind。</strong>组件按技术栈分版本，选对应的一条命令即可。</li>
-        <li><strong>适合局部使用。</strong>一个页面用一两个就够，用多了会变成炫技。</li>
-      </ul>
+  <h3>内容介绍</h3>
 
-      <blockquote><p>动效的分寸感比动效本身更难：最好的效果是让人记住页面，而不是记住这个效果。</p></blockquote>
+  <p>免费部分包含两百多个组件，分为背景、文字动画、交互组件、微小组件等类目，适合做官网落地页、作品集、演示页面。Pro版本提供更多动画组件、页面区块、后台UI模块、完整Next.js模板以及AI Agent技能。免费协议为 MIT + Commons Clause，可以用于个人、商业项目，但不允许二次倒卖组件本身。组件参数丰富，颜色、振幅、速度等都可以通过 props 自定义调整。</p>
 
-      <h3>适合谁</h3>
-      <p>做产品官网、个人作品集、活动页的前端。如果你的页面已经有清晰的信息结构，只差一个让人停下来的瞬间，这里能找到现成的答案。</p>
+  <h3>使用方法</h3>
+  <ol>
+    <li>官网浏览组件，在线预览动画效果，调整参数，选择自己项目对应的代码变体。</li>
+    <li>使用 shadcn/jsrepo CLI 执行命令，直接将组件源码拉取到本地项目；也可以手动复制源码文件。</li>
+    <li>在业务页面导入组件，通过 Props 修改颜色、速度、大小等配置。</li>
+    <li>需要时可使用配套网页工具，调参导出背景、图片、音频等资源。</li>
+  </ol>
 
-      <div class="links">
-        <a href="https://reactbits.dev" target="_blank" rel="noopener">官网 · reactbits.dev</a>
-        <a href="https://github.com/DavidHDev/react-bits" target="_blank" rel="noopener">GitHub · DavidHDev/react-bits</a>
-      </div>
-    `
+  <div class="links">
+    <a href="https://reactbits.dev" target="_blank" rel="noopener">官网 · reactbits.dev</a>
+    <a href="https://github.com/DavidHDev/react‑bits" target="_blank" rel="noopener">GitHub · DavidHDev/react‑bits</a>
+  </div>`
   }
 ];
