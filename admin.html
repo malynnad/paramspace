@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>内容编辑器 · ParamSpace</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Menlo,monospace' font-weight='700' fill='%23c8f751' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="brand-name">PARAMSPACE</span>
+      <span class="brand-sub">/ editor</span>
+    </div>
+
+    <p class="conn" id="status">正在检查本地服务…</p>
+
+    <div class="bar-actions">
+      <button type="button" class="btn ghost" id="btnPreview" aria-pressed="false">预览</button>
+      <button type="button" class="btn ghost" id="btnDownload">下载</button>
+      <a class="btn ghost" href="./index.html" target="_blank" rel="noopener">站点 ↗</a>
+      <button type="button" class="btn primary" id="btnSave">保存 ⌘S</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="side">
+      <div class="side-head">
+        <input id="search" type="search" placeholder="搜索标题 / slug" autocomplete="off" aria-label="搜索条目" />
+        <button type="button" class="btn primary sm" id="btnNew">新建</button>
+      </div>
+      <ul class="list" id="list" aria-label="条目列表"></ul>
+      <p class="side-foot"><b id="count">0</b> 篇 · 顺序用 ↑↓ 调</p>
+    </aside>
+
+    <section class="editor">
+      <form class="form" id="form" autocomplete="off">
+        <div class="form-head">
+          <h1 class="form-title" id="formTitle">未选择</h1>
+          <div class="form-ops">
+            <button type="button" class="btn ghost sm" id="btnDup">复制一份</button>
+            <button type="button" class="btn danger sm" id="btnDel">删除</button>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <label class="field">
+            <span>标题 title</span>
+            <input id="f-title" type="text" placeholder="Uiverse：几千个免费 UI 元素" />
+          </label>
+          <label class="field">
+            <span>slug（地址里用的短名）</span>
+            <input id="f-slug" type="text" spellcheck="false" placeholder="uiverse" />
+          </label>
+        </div>
+
+        <div class="grid3">
+          <label class="field">
+            <span>类型 tag</span>
+            <input id="f-tag" type="text" placeholder="设计资源" />
+          </label>
+          <label class="field">
+            <span>技术栈 stack</span>
+            <input id="f-stack" type="text" placeholder="HTML · CSS" />
+          </label>
+          <label class="field">
+            <span>日期 date</span>
+            <input id="f-date" type="date" />
+          </label>
+        </div>
+
+        <div class="grid3">
+          <label class="field">
+            <span>阅读时长 minutes</span>
+            <input id="f-minutes" type="number" min="1" max="180" step="1" />
+          </label>
+          <label class="field">
+            <span>主色 tone[0]</span>
+            <span class="tone-row">
+              <input id="f-tone1" type="text" spellcheck="false" maxlength="7" placeholder="#1b1b20" />
+              <span class="swatch" id="f-tone1s"><input id="f-tone1p" type="color" aria-label="选择主色" /></span>
+            </span>
+          </label>
+          <label class="field">
+            <span>底色 tone[1]</span>
+            <span class="tone-row">
+              <input id="f-tone2" type="text" spellcheck="false" maxlength="7" placeholder="#0d0d0f" />
+              <span class="swatch" id="f-tone2s"><input id="f-tone2p" type="color" aria-label="选择底色" /></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>封面图 img</span>
+          <div class="row">
+            <input id="f-img" type="text" spellcheck="false" placeholder="assets/xxx.jpg" />
+            <button type="button" class="btn ghost sm" id="btnUpload">上传</button>
+            <input type="file" id="f-file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden />
+          </div>
+          <div class="thumb-wrap"><img class="thumb" id="f-thumb" alt="封面预览" /></div>
+        </div>
+
+        <label class="field">
+          <span>摘要 excerpt</span>
+          <textarea id="f-excerpt" rows="2" placeholder="一两句话说明它是什么、解决什么问题"></textarea>
+        </label>
+
+        <div class="field">
+          <span>正文 body（HTML）</span>
+          <div class="snips" id="snips">
+            <button type="button" class="chip" data-snip="p">段落</button>
+            <button type="button" class="chip" data-snip="h3">小标题</button>
+            <button type="button" class="chip" data-snip="li">列表</button>
+            <button type="button" class="chip" data-snip="quote">引用</button>
+            <button type="button" class="chip" data-snip="links">链接块</button>
+            <button type="button" class="chip" data-snip="pre">代码块</button>
+            <button type="button" class="chip" data-snip="code">行内代码</button>
+            <button type="button" class="chip" data-snip="strong">加粗</button>
+          </div>
+          <textarea id="f-body" class="body" spellcheck="false" placeholder="<p>正文第一段</p>"></textarea>
+        </div>
+      </form>
+    </section>
+
+    <aside class="preview" id="previewWrap">
+      <div class="preview-head">
+        <span>实时预览</span>
+        <button type="button" class="x" id="btnClosePreview" aria-label="关闭预览">×</button>
+      </div>
+      <div class="preview-body" id="preview"></div>
+    </aside>
+  </main>
+
+  <div class="auth" id="auth" role="dialog" aria-modal="true" aria-label="编辑器验证">
+    <form class="auth-card" id="authForm" autocomplete="off">
+      <h2>需要验证</h2>
+      <p class="auth-msg" id="authMsg">请输入编辑密码</p>
+      <input id="authInput" type="password" placeholder="编辑密码" autocomplete="current-password" />
+      <button type="submit" class="btn primary">进入编辑器</button>
+      <p class="auth-hint">连续输错会被临时锁定。密码就是你部署时设置的那个。</p>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./posts.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
