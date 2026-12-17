@@ -1,0 +1,30 @@
+# Cloudflare Pages 上传白名单的反面：这里列出「不部署」的东西。
+# 语法同 .gitignore。站点本体只有：
+#   index.html  styles.css  app.js  posts.js  assets/
+
+# 版本控制与仓库元数据
+.git/
+.gitignore
+.gitattributes
+
+# 本地开发工具（需要 Node 运行，Cloudflare 静态托管跑不了）
+serve.mjs
+
+# 内容编辑器（只在本机配合 serve.mjs 用，线上保存不了）
+admin.html
+admin.css
+admin.js
+
+# 本地临时产物
+.screenshots/
+.trae-html-share-packages/
+.workbuddy/
+.backups/
+.uploads/
+.DS_Store
+Thumbs.db
+
+# 文档与环境变量
+README.md
+.env
+.env.*
