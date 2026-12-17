@@ -1,6 +1,54 @@
 /* 站点项目数据：纯静态内容，供 app.js 渲染 */
 window.POSTS = [
   {
+    slug: "hindsight",
+    img: "assets/Hindsight.jpg",
+    stack: "dot",
+    title: "Hindsight",
+    tag: "AI 工具",
+    date: "2026-12-17",
+    minutes: 5,
+    tone: ["#f6f5f4", "#0d0d0f"],
+    excerpt: "AI 每次关掉对话就像失忆，同样的错反复犯。Hindsight 给 Agent 装上一层会自己整理、更新的长期记忆。",
+    body: `      <code>让 AI Agent 学会记住经验</code>
+
+  <p>平时用 AI，聊完一轮，下次又从头开始。传统 RAG 大多是把文档切成小块，做向量相似度检索，再塞回提示词里。它很擅长查手册、知识库这类相对固定的资料，但放到跨会话的长期记忆场景里，就有点吃力。</p>
+
+  <p>Hindsight 是原来的 Vectorize 在 2026 年 12 月整理推出的开源 Agent 记忆项目，核心不是简单存档对话，而是让 Agent 在一次次交互里积累经验、形成判断。</p>
+
+  <h3>和 RAG 的区别</h3>
+
+  <p>RAG 本质是只读检索：提前把 PDF、文档、代码库处理好，查询时捞出最相关的几段。好处是简单、稳定、成本低，答案能对应到原文，适合产品文档、法规、静态知识库。缺点也明显：对话是持续产生的，旧片段越堆越多，过时内容和新说法互相抢位置；普通向量检索对时间、人物关系、“后来改主意了”这类变化并不敏感。</p>
+
+  <p>Hindsight 更像一层可读写的记忆系统。写入时会抽取事实、识别实体、理清关系，而不是原样存文本块；召回时除了语义相似度，还会结合关键词、图关系和时间范围，最后再做重排。它还会把零散经历归纳成观察和心智模型，区分客观事实、亲身经历和主观判断，新证据来了再更新，而不是直接覆盖历史。</p>
+
+  <p>所以两者不是替代关系。查固定资料，RAG 更划算；要记住用户偏好、项目约定、之前踩过的坑，Hindsight 更对路。实际项目里，通常是 RAG 负责引用权威文档，Hindsight 负责跨会话记忆。</p>
+
+  <h3>核心特色</h3>
+
+  <ul>
+    <li><strong>三个核心动作。</strong>Retain 从对话里抽取事实、实体和关系；Recall 做多路检索；Reflect 基于记忆做多步推理，直接给出带依据的回答。</li>
+    <li><strong>不是普通向量检索。</strong>存的是结构化事实，结合事件中心的图关系和时间维度检索，能处理“之前是这样，后来变了”这类问题。</li>
+    <li><strong>会沉淀心智模型。</strong>把零散记忆归纳成更高层的认知，比如用户长期偏好、客户的行为模式，证据变了，模型也会跟着刷新。</li>
+    <li><strong>记忆库互相隔离。</strong>Memory Bank 可以按用户、按 Agent 分开，数据互不串，也支持标签过滤。</li>
+    <li><strong>部署灵活。</strong>可以自己用 Docker 跑，也有托管的 Hindsight Cloud；提供 Python、TypeScript、Go 等 SDK、REST API，也支持 MCP 接入各类 Agent。</li>
+    <li><strong>MIT 开源。</strong>在 LongMemEval 等长记忆基准上表现突出，但更重的写入和推理流程，也意味着更高的 token 与计算开销。</li>
+  </ul>
+
+  <h3>内容介绍</h3>
+
+  <p>它把记忆分成几类：客观世界事实、Agent 自己的经历、归纳出来的观察，以及更高层的主观判断。Recall 偏向快速取原始素材；Reflect 更慢，但会自己搜索、权衡，还能带上人格倾向，比如更谨慎、更共情。</p>
+
+  <p>也区分记忆库和知识库：记忆库会用 LLM 消化内容、提炼学到的东西；知识库则原样保存手册、合同这类不能改动的资料，两者可以配合使用。</p>
+
+  <p>比较适合长期陪伴型助手、AI 员工、需要根据反馈持续改进的 Agent。如果只是一次性问答，或者资料基本不变，普通 RAG 就够了，没必要上这么重的一层。</p>
+
+  <div class="links">
+    <a href="https://hindsight.vectorize.io" target="_blank" rel="noopener">官网 · hindsight.vectorize.io</a>
+    <a href="https://github.com/vectorize-io/hindsight" target="_blank" rel="noopener">GitHub · vectorize-io/hindsight</a>
+  </div>`
+  },
+  {
     slug: "MicroKitUI",
     img: "assets/microkitui.jpg",
     stack: "TypeScript·CSS",
