@@ -7,21 +7,26 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0c'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Menlo,monospace' font-weight='700' fill='%23c8f751' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./admin.css" />
+  <link rel="stylesheet" href="./edit.css" />
 </head>
 <body>
   <header class="bar">
     <div class="brand">
       <span class="dot" aria-hidden="true"></span>
       <span class="brand-name">PARAMSPACE</span>
-      <span class="brand-sub">/ editor</span>
+      <span class="brand-sub">/ edit</span>
     </div>
 
-    <p class="conn" id="status">正在检查本地服务…</p>
+    <nav class="tabs" id="tabs" aria-label="数据源">
+      <button type="button" class="tab is-active" data-set="collector">collector</button>
+      <button type="button" class="tab" data-set="projects">projects</button>
+      <button type="button" class="tab" data-set="blog">blog</button>
+    </nav>
+
+    <p class="conn" id="status">离线模式</p>
 
     <div class="bar-actions">
       <button type="button" class="btn ghost" id="btnPreview" aria-pressed="false">预览</button>
-      <button type="button" class="btn ghost" id="btnDownload">下载</button>
       <a class="btn ghost" href="./index.html" target="_blank" rel="noopener">站点 ↗</a>
       <button type="button" class="btn primary" id="btnSave">保存 ⌘S</button>
     </div>
@@ -34,7 +39,7 @@
         <button type="button" class="btn primary sm" id="btnNew">新建</button>
       </div>
       <ul class="list" id="list" aria-label="条目列表"></ul>
-      <p class="side-foot"><b id="count">0</b> 篇 · 顺序用 ↑↓ 调</p>
+      <p class="side-foot"><b id="count">0</b> 条 · 顺序用 ↑↓ 调</p>
     </aside>
 
     <section class="editor">
@@ -58,7 +63,8 @@
           </label>
         </div>
 
-        <div class="grid3">
+        <!-- collector 专属 -->
+        <div class="grid3 only-collector">
           <label class="field">
             <span>类型 tag</span>
             <input id="f-tag" type="text" placeholder="设计资源" />
@@ -73,7 +79,7 @@
           </label>
         </div>
 
-        <div class="grid3">
+        <div class="grid3 only-collector">
           <label class="field">
             <span>阅读时长 minutes</span>
             <input id="f-minutes" type="number" min="1" max="180" step="1" />
@@ -94,20 +100,64 @@
           </label>
         </div>
 
-        <div class="field">
+        <div class="field only-collector">
           <span>封面图 img</span>
           <div class="row">
             <input id="f-img" type="text" spellcheck="false" placeholder="assets/xxx.jpg" />
-            <button type="button" class="btn ghost sm" id="btnUpload">上传</button>
-            <input type="file" id="f-file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden />
           </div>
           <div class="thumb-wrap"><img class="thumb" id="f-thumb" alt="封面预览" /></div>
         </div>
 
+        <!-- blog 专属 -->
+        <div class="grid3 only-blog">
+          <label class="field">
+            <span>日期 date</span>
+            <input id="f-bdate" type="date" />
+          </label>
+          <label class="field">
+            <span>分类 tag</span>
+            <input id="f-btag" type="text" placeholder="随笔" />
+          </label>
+          <label class="field">
+            <span>阅读时长 minutes</span>
+            <input id="f-bminutes" type="number" min="1" max="180" step="1" />
+          </label>
+        </div>
+
+        <!-- projects 专属 -->
+        <div class="grid3 only-projects">
+          <label class="field">
+            <span>形态 platform</span>
+            <select id="f-platform">
+              <option value="web">web · 需要部署的服务</option>
+              <option value="mobile">mobile · Android</option>
+              <option value="desktop">desktop · 桌面 / 脚本</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>年份 year</span>
+            <input id="f-year" type="text" placeholder="2026" />
+          </label>
+          <label class="field">
+            <span>技术栈（逗号分隔）</span>
+            <input id="f-stacklist" type="text" placeholder="Python, FastAPI, SQLite" />
+          </label>
+        </div>
+
         <label class="field">
-          <span>摘要 excerpt</span>
+          <span id="excerptLabel">摘要 excerpt</span>
           <textarea id="f-excerpt" rows="2" placeholder="一两句话说明它是什么、解决什么问题"></textarea>
         </label>
+
+        <label class="field only-projects">
+          <span>为什么这么写 why</span>
+          <textarea id="f-why" rows="3" placeholder="当初的技术选择理由。这段是项目页最值钱的部分。"></textarea>
+        </label>
+
+        <div class="field only-projects">
+          <span>链接 links（每行一个：文字 | 地址）</span>
+          <textarea id="f-links" rows="2" spellcheck="false" placeholder="GitHub · 仓库名 | https://github.com/..."></textarea>
+        </div>
 
         <div class="field">
           <span>正文 body（HTML）</span>
@@ -135,19 +185,11 @@
     </aside>
   </main>
 
-  <div class="auth" id="auth" role="dialog" aria-modal="true" aria-label="编辑器验证">
-    <form class="auth-card" id="authForm" autocomplete="off">
-      <h2>需要验证</h2>
-      <p class="auth-msg" id="authMsg">请输入编辑密码</p>
-      <input id="authInput" type="password" placeholder="编辑密码" autocomplete="current-password" />
-      <button type="submit" class="btn primary">进入编辑器</button>
-      <p class="auth-hint">连续输错会被临时锁定。密码就是你部署时设置的那个。</p>
-    </form>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./posts.js"></script>
-  <script src="./admin.js"></script>
+  <script src="./collector.js"></script>
+  <script src="./projects.js"></script>
+  <script src="./blog.js"></script>
+  <script src="./edit.js"></script>
 </body>
 </html>

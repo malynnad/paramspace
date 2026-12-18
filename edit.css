@@ -95,6 +95,90 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .bar-actions { display: flex; align-items: center; gap: 8px; flex: none; }
 
+/* ---------- 数据源切换 ---------- */
+.tabs {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0e0e10;
+}
+
+.tab {
+  padding: 4px 11px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.tab:hover { color: var(--ink-2); }
+
+.tab.is-active {
+  background: rgba(200, 247, 81, 0.14);
+  color: var(--accent);
+}
+
+.field select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #131315;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.field select:focus {
+  outline: none;
+  border-color: rgba(200, 247, 81, 0.55);
+  box-shadow: 0 0 0 3px rgba(200, 247, 81, 0.08);
+}
+
+.pv-why {
+  margin: 0 0 14px;
+  padding: 10px 13px;
+  border-left: 2px solid var(--accent);
+  background: rgba(200, 247, 81, 0.05);
+}
+
+.pv-why p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+.preview-body .proj-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-body .proj-stack li {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.preview-body .links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.preview-body .links a {
+  padding: 5px 10px;
+  border: 1px solid rgba(200, 247, 81, 0.3);
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--accent);
+}
+
 /* ---------- 按钮 ---------- */
 .btn {
   display: inline-flex;

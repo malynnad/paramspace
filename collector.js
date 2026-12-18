@@ -1,5 +1,5 @@
-/* 站点项目数据：纯静态内容，供 app.js 渲染 */
-window.POSTS = [
+/* 收藏栏目数据：值得看的工具与开源项目，供 js/collector.js 渲染 */
+window.COLLECTOR = [
   {
     slug: "web-effects-collector",
     img: "assets/WebEffectsCollector.jpg",
