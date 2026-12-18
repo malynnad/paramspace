@@ -1,6 +1,47 @@
 /* 站点项目数据：纯静态内容，供 app.js 渲染 */
 window.POSTS = [
   {
+    slug: "web-effects-collector",
+    img: "assets/WebEffectsCollector.jpg",
+    stack: "",
+    title: "Web Effects Collector",
+    tag: "前端资源",
+    date: "2026-12-18",
+    minutes: 8,
+    tone: ["#1b1b20", "#0d0d0f"],
+    excerpt: "想给网站加个流体光标、粒子背景或滚动叙事，却不知道从哪里找靠谱的参考？这个站点收集了很多网页特效整理成目录，每个都带 Demo、源码和嵌入说明。</p>",
+    body: `<p><code>Web Effects Collector</code> 是一个开源的网页特效与创意作品集目录。它不是单纯收藏链接，而是由 12 路 AI Agent 并行扫描全网和 GitHub，再逐条验证链接是否真实有效，最后按类别整理。每个特效都配有在线 Demo、原始仓库，以及“怎么放进你的网站”的说明。</p>
+
+  <h3>核心特色</h3>
+
+  <ul>
+    <li><strong>129 个特效，13 个分类。</strong>涵盖个人作品集、流体模拟、Shader、Three.js 与 R3F 沉浸式 3D、滚动动画、粒子系统、Codrops 创意 UI、生成艺术、纯 CSS/Houdini、WebGL 背景、地球与数据可视化、文字动画、光标交互等方向。</li>
+    <li><strong>每条都经过链接验证。</strong>相比普通收藏夹，它会检查 Demo 和 GitHub 地址是否还能打开，减少点进去 404 的情况。</li>
+    <li><strong>附技术栈与震撼度评分。</strong>每个条目会标注 WebGL、GLSL、Three.js、GSAP、React、Tailwind 等技术标签，并用 1—10 分的震撼度帮助筛选。</li>
+    <li><strong>可直接体验的 Playground。</strong>首页内置星座粒子、Vanta 系列背景等效果，可以实时切换，不用先下载项目就能感受效果。</li>
+    <li><strong>区分可内嵌与外部打开。</strong>适合嵌入的特效会提供预览和接入说明；一些完整的沉浸式作品则直接跳转到原站，避免把整个网站误当成一个组件。</li>
+  </ul>
+
+  <h3>内容介绍</h3>
+
+  <p>目录里既有经典的基础效果，也有近年的新玩法。比如 Pavel Dobryakov 的 WebGL Fluid Simulation，是很多流体光标和烟雾效果的源头；GSAP ScrollTrigger 适合做滚动钉住、进度联动和视差；css-doodle 用一个 Web Component 和简单的网格规则生成纯 CSS 图案。</p>
+
+  <p>作品集分类尤其丰富，包含 3D 房间、复古电脑、终端系统、游戏化简历、Windows/macOS 桌面模拟等案例。它们不只是“好看”，还能看到作者如何用 Three.js、React Three Fiber、GSAP、Lenis、Cannon.js 等技术组织交互。对于想做个人主页、落地页或创意 Demo 的人，这里更像一个可以拆解的灵感库，而不是现成的组件市场。</p>
+
+  <p>需要注意的是，不同项目的授权并不统一。目录中不少作品采用 MIT 协议，但也有仅公开演示、没有源码，或使用其他许可证的案例。正式商用前，仍要单独查看原仓库的 License 和素材授权。</p>
+
+  <h3>关于作者的个人站</h3>
+
+  <p>这个目录来自林亞澤的个人网站 <a href="https://yazelin.github.io/" target="_blank" rel="noopener">yazelin.github.io</a>。他有十几年工业自动化和视觉检测经验，后来转向用 AI 做产品、游戏和内容。个人站里收录了 AI 视觉小说、游戏、生成工具、角色设定、直播回放和项目复盘，每个作品还会记录实际投入天数、使用的模型和技术方案。</p>
+
+  <p>相比单纯的资源收藏，他的站点更像一个持续更新的作品墙：既有可以直接体验的小项目，也有仍在使用的商业系统。Web Effects Collector 则是其中一个独立的开源子项目，适合用来找网页动效灵感，也能顺着作者主页看到更多 AI 创作实践。</p>
+
+  <div class="links">
+    <a href="https://yazelin.github.io/web-effects-collector/#catalog" target="_blank" rel="noopener">官网 · yazelin.github.io/web-effects-collector</a>
+    <a href="https://github.com/yazelin/web-effects-collector" target="_blank" rel="noopener">GitHub · yazelin/web-effects-collector</a>
+  </div>`
+  },
+  {
     slug: "hindsight",
     img: "assets/Hindsight.jpg",
     stack: "dot",
