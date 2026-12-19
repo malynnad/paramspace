@@ -9,8 +9,6 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
-  var DEFAULT_TONE = ["#1b1b20", "#0d0d0f"];
-
   /* 三个数据集的配置：字段、文件名、序列化方式 */
   var SETS = {
     collector: {
@@ -29,7 +27,6 @@
           tag: "",
           date: today(),
           minutes: 5,
-          tone: DEFAULT_TONE.slice(),
           excerpt: "",
           body: "\n      <p></p>\n\n      <h3>里面有什么</h3>\n      <ul>\n        <li><strong></strong></li>\n      </ul>\n\n      <div class=\"links\">\n        <a href=\"\" target=\"_blank\" rel=\"noopener\"></a>\n      </div>\n    "
         };
@@ -121,8 +118,6 @@
     return pad2(d.getHours()) + ":" + pad2(d.getMinutes());
   }
 
-  function isHex(v) { return /^#[0-9a-f]{6}$/i.test(String(v || "")); }
-
   function toast(msg, kind) {
     nodes.toast.textContent = msg;
     nodes.toast.className = "toast is-on" + (kind ? " is-" + kind : "");
@@ -158,7 +153,6 @@
   function serializeCollector(items) {
     var out = [cur().header, "window.COLLECTOR = ["];
     items.forEach(function (p, i) {
-      var tone = Array.isArray(p.tone) ? p.tone : DEFAULT_TONE;
       out.push("  {");
       out.push("    slug: " + str(p.slug) + ",");
       out.push("    img: " + str(p.img) + ",");
@@ -167,7 +161,6 @@
       out.push("    tag: " + str(p.tag) + ",");
       out.push("    date: " + str(p.date) + ",");
       out.push("    minutes: " + (Number(p.minutes) || 0) + ",");
-      out.push("    tone: [" + str(tone[0] || DEFAULT_TONE[0]) + ", " + str(tone[1] || DEFAULT_TONE[1]) + "],");
       out.push("    excerpt: " + str(p.excerpt) + ",");
       out.push("    body: " + emitBody(p.body));
       out.push("  }" + (i < items.length - 1 ? "," : ""));
@@ -315,13 +308,6 @@
     nodes.thumb.src = src;
   }
 
-  function updateSwatches() {
-    var p = item();
-    var tone = p && Array.isArray(p.tone) ? p.tone : DEFAULT_TONE;
-    $("f-tone1s").style.background = tone[0] || DEFAULT_TONE[0];
-    $("f-tone2s").style.background = tone[1] || DEFAULT_TONE[1];
-  }
-
   function renderForm() {
     var p = item();
     syncing = true;
@@ -350,11 +336,6 @@
       $("f-stack").value = p.stack || "";
       $("f-date").value = p.date || today();
       $("f-minutes").value = p.minutes || 5;
-      var tone = Array.isArray(p.tone) ? p.tone : DEFAULT_TONE;
-      $("f-tone1").value = tone[0] || DEFAULT_TONE[0];
-      $("f-tone1p").value = isHex(tone[0]) ? tone[0] : DEFAULT_TONE[0];
-      $("f-tone2").value = tone[1] || DEFAULT_TONE[1];
-      $("f-tone2p").value = isHex(tone[1]) ? tone[1] : DEFAULT_TONE[1];
       $("f-img").value = p.img || "";
     } else if (state.set === "blog") {
       $("f-bdate").value = p.date || today();
@@ -375,7 +356,6 @@
 
     nodes.formTitle.textContent = p.title || "未命名条目";
     updateThumb();
-    updateSwatches();
     syncing = false;
   }
 
@@ -393,12 +373,6 @@
       p.stack = $("f-stack").value.trim();
       p.date = $("f-date").value || p.date;
       p.minutes = Math.max(1, Math.round(Number($("f-minutes").value) || 1));
-      var t1 = $("f-tone1").value.trim();
-      var t2 = $("f-tone2").value.trim();
-      var tone = Array.isArray(p.tone) ? p.tone : DEFAULT_TONE.slice();
-      p.tone = [isHex(t1) ? t1.toLowerCase() : tone[0], isHex(t2) ? t2.toLowerCase() : tone[1]];
-      $("f-tone1p").value = p.tone[0];
-      $("f-tone2p").value = p.tone[1];
       p.img = $("f-img").value.trim();
     } else if (state.set === "blog") {
       p.date = $("f-bdate").value || p.date;
@@ -429,7 +403,6 @@
 
     nodes.formTitle.textContent = p.title || "未命名条目";
     updateThumb();
-    updateSwatches();
     renderList();
     renderPreview();
     markDirty();
@@ -715,12 +688,6 @@
     });
 
     nodes.form.addEventListener("submit", function (e) { e.preventDefault(); });
-
-    [["f-tone1p", "f-tone1"], ["f-tone2p", "f-tone2"]].forEach(function (pair) {
-      $(pair[0]).addEventListener("input", function () {
-        $(pair[1]).value = $(pair[0]).value;
-      });
-    });
 
     nodes.list.addEventListener("click", function (e) {
       var li = e.target.closest("li[data-i]");
