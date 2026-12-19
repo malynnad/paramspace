@@ -123,24 +123,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--accent);
 }
 
-.field select {
-  width: 100%;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #131315;
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.field select:focus {
-  outline: none;
-  border-color: rgba(200, 247, 81, 0.55);
-  box-shadow: 0 0 0 3px rgba(200, 247, 81, 0.08);
-}
-
 .pv-why {
   margin: 0 0 14px;
   padding: 10px 13px;

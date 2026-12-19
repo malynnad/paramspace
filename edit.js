@@ -38,14 +38,14 @@
     projects: {
       file: "projects.js",
       global: "PROJECTS",
-      header: "/* 自有项目数据：供 js/projects.js 渲染\n   platform: mobile | desktop | web\n   stack:    技术栈标签数组\n   links:    [{ text, href }] */",
+      header: "/* 自有项目数据：供 js/projects.js 渲染\n   platform: 自由填写（android / desktop / web / cli …），按值自动分组\n   stack:    技术栈标签数组\n   links:    [{ text, href }] */",
       key: "slug",
       titleOf: function (p) { return p.title || "(未命名)"; },
-      metaOf: function (p) { return (p.slug || "—") + " · " + (p.platform || "web"); },
+      metaOf: function (p) { return (p.slug || "—") + " · " + (p.platform || "未分类"); },
       blank: function () {
         return {
           slug: "",
-          platform: "web",
+          platform: "",
           title: "",
           year: String(new Date().getFullYear()),
           summary: "",
@@ -184,7 +184,7 @@
       var links = Array.isArray(p.links) ? p.links : [];
       out.push("  {");
       out.push("    slug: " + str(p.slug) + ",");
-      out.push("    platform: " + str(p.platform || "web") + ",");
+      out.push("    platform: " + str(p.platform) + ",");
       out.push("    title: " + str(p.title) + ",");
       out.push("    year: " + str(p.year) + ",");
       out.push("    summary: " + str(p.summary) + ",");
@@ -285,10 +285,19 @@
 
   /* ---------------- 表单 ---------------- */
 
+  /**
+   * 按当前数据集显隐字段。
+   * 元素可以同时带 .only-collector 和 .only-blog，表示两者都显示。
+   */
   function showOnly(setName) {
     ["collector", "projects", "blog"].forEach(function (k) {
       Array.prototype.forEach.call(document.querySelectorAll(".only-" + k), function (el) {
-        el.style.display = k === setName ? "" : "none";
+        /* 该元素带了几个 only- 类，只要其中之一匹配当前数据集就显示 */
+        var classes = (el.className || "").split(/\s+/).filter(function (c) {
+          return c.indexOf("only-") === 0;
+        });
+        var show = classes.some(function (c) { return c === "only-" + setName; });
+        el.style.display = show ? "" : "none";
       });
     });
   }
@@ -352,7 +361,7 @@
       $("f-btag").value = p.tag || "";
       $("f-bminutes").value = p.minutes || 3;
     } else {
-      $("f-platform").value = p.platform || "web";
+      $("f-platform").value = p.platform || "";
       $("f-year").value = p.year || "";
       $("f-stacklist").value = Array.isArray(p.stack) ? p.stack.join(", ") : "";
       $("f-why").value = p.why || "";
@@ -396,7 +405,7 @@
       p.tag = $("f-btag").value.trim();
       p.minutes = Math.max(1, Math.round(Number($("f-bminutes").value) || 1));
     } else {
-      p.platform = $("f-platform").value;
+      p.platform = $("f-platform").value.trim().toLowerCase();
       p.year = $("f-year").value.trim();
       p.summary = $("f-excerpt").value;
       p.why = $("f-why").value;
@@ -477,7 +486,7 @@
 
     nodes.preview.innerHTML =
       '<div class="pv-meta">' +
-        '<span class="pv-tag">' + esc2(p.platform || "web") + "</span>" +
+        '<span class="pv-tag">' + esc2(p.platform || "未分类") + "</span>" +
         "<span>" + esc2(p.year || "") + "</span>" +
       "</div>" +
       '<h2 class="pv-title">' + esc2(p.title || "(未命名)") + "</h2>" +

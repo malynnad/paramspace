@@ -128,11 +128,12 @@
         <div class="grid3 only-projects">
           <label class="field">
             <span>形态 platform</span>
-            <select id="f-platform">
-              <option value="web">web · 需要部署的服务</option>
-              <option value="mobile">mobile · Android</option>
-              <option value="desktop">desktop · 桌面 / 脚本</option>
-            </select>
+            <input id="f-platform" type="text" spellcheck="false" placeholder="android / desktop / web" list="platformHints" />
+            <datalist id="platformHints">
+              <option value="android"></option>
+              <option value="desktop"></option>
+              <option value="web"></option>
+            </datalist>
           </label>
           <label class="field">
             <span>年份 year</span>
@@ -159,7 +160,7 @@
           <textarea id="f-links" rows="2" spellcheck="false" placeholder="GitHub · 仓库名 | https://github.com/..."></textarea>
         </div>
 
-        <div class="field">
+        <div class="field only-collector only-blog">
           <span>正文 body（HTML）</span>
           <div class="snips" id="snips">
             <button type="button" class="chip" data-snip="p">段落</button>
