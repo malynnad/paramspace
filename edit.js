@@ -46,7 +46,7 @@
           title: "",
           year: String(new Date().getFullYear()),
           summary: "",
-          why: "",
+          readme: "",
           stack: [],
           links: []
         };
@@ -181,7 +181,7 @@
       out.push("    title: " + str(p.title) + ",");
       out.push("    year: " + str(p.year) + ",");
       out.push("    summary: " + str(p.summary) + ",");
-      out.push("    why: " + str(p.why) + ",");
+      out.push("    readme: " + emitBody(p.readme) + ",");
       if (stack.length) {
         out.push("    stack: [");
         stack.forEach(function (s, j) {
@@ -315,7 +315,7 @@
 
     var simple = ["f-title", "f-slug", "f-tag", "f-stack", "f-date", "f-minutes",
                   "f-img", "f-excerpt", "f-body", "f-bdate", "f-btag", "f-bminutes",
-                  "f-year", "f-stacklist", "f-why", "f-links", "f-platform"];
+                  "f-year", "f-stacklist", "f-readme", "f-links", "f-platform"];
 
     if (!p) {
       simple.forEach(function (id) { var el = $(id); if (el) el.value = ""; });
@@ -345,7 +345,7 @@
       $("f-platform").value = p.platform || "";
       $("f-year").value = p.year || "";
       $("f-stacklist").value = Array.isArray(p.stack) ? p.stack.join(", ") : "";
-      $("f-why").value = p.why || "";
+      $("f-readme").value = p.readme || "";
       $("f-links").value = Array.isArray(p.links)
         ? p.links.map(function (l) { return l.text + " | " + l.href; }).join("\n")
         : "";
@@ -382,7 +382,7 @@
       p.platform = $("f-platform").value.trim().toLowerCase();
       p.year = $("f-year").value.trim();
       p.summary = $("f-excerpt").value;
-      p.why = $("f-why").value;
+      p.readme = $("f-readme").value;
       p.stack = $("f-stacklist").value
         .split(",")
         .map(function (s) { return s.trim(); })
@@ -464,7 +464,7 @@
       "</div>" +
       '<h2 class="pv-title">' + esc2(p.title || "(未命名)") + "</h2>" +
       '<p class="pv-lead">' + esc2(p.summary || "") + "</p>" +
-      (p.why ? '<blockquote class="pv-why"><p>' + esc2(p.why) + "</p></blockquote>" : "") +
+      (p.readme ? '<div class="pv-readme prose">' + p.readme + "</div>" : "") +
       (stack ? '<ul class="proj-stack">' + stack + "</ul>" : "") +
       (links ? '<div class="links">' + links + "</div>" : "");
   }
@@ -633,8 +633,8 @@
     strong: "<strong>%s</strong>"
   };
 
-  function insertSnippet(key) {
-    var ta = $("f-body");
+  function insertSnippet(key, targetId) {
+    var ta = $(targetId || "f-body");
     if (!ta) return;
     var text = SNIPPETS[key];
     if (!text) return;
@@ -701,9 +701,15 @@
       if (e.target.closest(".item-main")) select(i);
     });
 
-    $("snips").addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-snip]");
-      if (b) insertSnippet(b.getAttribute("data-snip"));
+    /* 正文与 readme 共用片段按钮，按所属容器决定写进哪个 textarea */
+    var SNIP_TARGETS = { snips: "f-body", snipsReadme: "f-readme" };
+    Object.keys(SNIP_TARGETS).forEach(function (boxId) {
+      var box = $(boxId);
+      if (!box) return;
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-snip]");
+        if (b) insertSnippet(b.getAttribute("data-snip"), SNIP_TARGETS[boxId]);
+      });
     });
 
     var previewBtn = $("btnPreview");

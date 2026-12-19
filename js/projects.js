@@ -108,9 +108,9 @@
                 '<h2 class="proj-title">' + esc(p.title) + "</h2>" +
                 (p.year ? '<span class="proj-year">' + esc(p.year) + "</span>" : "") +
               "</header>" +
-              '<p class="proj-what">' + esc(p.summary) + "</p>" +
-              (p.why
-                ? '<div class="proj-why"><span class="proj-label">为什么这么写</span><p>' + esc(p.why) + "</p></div>"
+              (p.summary ? '<p class="proj-what">' + esc(p.summary) + "</p>" : "") +
+              (p.readme
+                ? '<div class="proj-readme prose">' + p.readme + "</div>"
                 : "") +
               (p.stack && p.stack.length
                 ? '<ul class="proj-stack">' +

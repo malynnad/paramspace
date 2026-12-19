@@ -136,10 +136,19 @@
           <textarea id="f-excerpt" rows="2" placeholder="一两句话说明它是什么、解决什么问题"></textarea>
         </label>
 
-        <label class="field only-projects">
-          <span>为什么这么写 why</span>
-          <textarea id="f-why" rows="3" placeholder="当初的技术选择理由。这段是项目页最值钱的部分。"></textarea>
-        </label>
+        <div class="field only-projects">
+          <span>正文 readme（HTML）</span>
+          <div class="snips" id="snipsReadme">
+            <button type="button" class="chip" data-snip="p">段落</button>
+            <button type="button" class="chip" data-snip="h3">小标题</button>
+            <button type="button" class="chip" data-snip="li">列表</button>
+            <button type="button" class="chip" data-snip="quote">引用</button>
+            <button type="button" class="chip" data-snip="pre">代码块</button>
+            <button type="button" class="chip" data-snip="code">行内代码</button>
+            <button type="button" class="chip" data-snip="strong">加粗</button>
+          </div>
+          <textarea id="f-readme" class="body" spellcheck="false" placeholder="<p>这个项目是什么</p>&#10;&#10;<h3>它能做什么</h3>&#10;<ul>&#10;  <li><strong>要点。</strong>说明</li>&#10;</ul>"></textarea>
+        </div>
 
         <div class="field only-projects">
           <span>链接 links（每行一个：文字 | 地址）</span>

@@ -1356,30 +1356,42 @@ img { display: block; max-width: 100%; }
   color: var(--ink-2);
 }
 
-.proj-why {
-  max-width: 68ch;
+/* Readme 区：复用 .prose 的全套排版（h3 / ul / blockquote / pre / code / a），
+   只把字号和间距收紧一点，免得在列表式的项目页里显得太散。 */
+.proj-readme {
+  margin: 22px 0 18px;
+  padding: 22px 26px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: rgba(241, 240, 236, 0.02);
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.proj-readme > :first-child { margin-top: 0; }
+.proj-readme > :last-child { margin-bottom: 0; }
+
+.proj-readme h3 {
+  margin: 30px 0 12px;
+  font-size: 16px;
+}
+
+.proj-readme h3:first-child { margin-top: 0; }
+
+.proj-readme p { margin: 0 0 16px; max-width: 74ch; }
+
+.proj-readme ul { margin: 0 0 16px; padding-left: 18px; max-width: 74ch; }
+.proj-readme li { margin: 7px 0; }
+
+.proj-readme blockquote { margin: 22px 0; }
+
+.proj-readme pre {
+  margin: 18px 0;
   padding: 14px 16px;
-  margin-bottom: 14px;
-  border-left: 2px solid var(--accent);
-  background: rgba(200, 247, 81, 0.04);
+  font-size: 12px;
 }
 
-.proj-label {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.proj-why p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.75;
-  color: var(--ink-2);
-}
+.proj-readme .links { margin-top: 22px; padding-top: 16px; }
 
 .proj-stack {
   display: flex;
