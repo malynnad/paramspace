@@ -150,15 +150,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--ink-3);
 }
 
-.preview-body .links { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 与 styles.css 的 .proj-links / .prose .links 保持一致，
+   预览看到的就是页面上真实的形态 */
+.preview-body .links { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .preview-body .links a {
-  padding: 5px 10px;
-  border: 1px solid rgba(200, 247, 81, 0.3);
-  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--accent);
+  font-size: 11px;
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.preview-body .links a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0b0c;
 }
 
 /* ---------- 按钮 ---------- */
