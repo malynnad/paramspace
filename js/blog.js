@@ -68,7 +68,7 @@
       '<section class="page blog">' +
         '<p class="about-kicker kicker-case">$ tail -f ~/notes</p>' +
         '<h1 class="section-title">BLOG<span>' + pad(list.length) + "</span></h1>" +
-        '<p class="post-lead">零散的记录。踩过的坑、想明白的事、看过的东西，写完就放这儿。</p>' +
+        '<p class="post-lead">A collection of scattered notes, insights, and observations. Write it down, leave it here.</p>' +
         body +
       "</section>";
   }
