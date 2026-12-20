@@ -1061,15 +1061,18 @@ img { display: block; max-width: 100%; }
   margin-left: -5px;
 }
 
-#psSq1 { margin-top: -25px; margin-left: -25px; animation: ps_loader_5191 675ms ease-in-out 0s infinite alternate; }
-#psSq2 { margin-top: -25px; animation: ps_loader_5191 675ms ease-in-out 75ms infinite alternate; }
-#psSq3 { margin-top: -25px; margin-left: 15px; animation: ps_loader_5191 675ms ease-in-out 150ms infinite; }
-#psSq4 { margin-left: -25px; animation: ps_loader_5191 675ms ease-in-out 225ms infinite; }
-#psSq5 { animation: ps_loader_5191 675ms ease-in-out 300ms infinite; }
-#psSq6 { margin-left: 15px; animation: ps_loader_5191 675ms ease-in-out 375ms infinite; }
-#psSq7 { margin-top: 15px; margin-left: -25px; animation: ps_loader_5191 675ms ease-in-out 450ms infinite; }
-#psSq8 { margin-top: 15px; animation: ps_loader_5191 675ms ease-in-out 525ms infinite; }
-#psSq9 { margin-top: 15px; margin-left: 15px; animation: ps_loader_5191 675ms ease-in-out 600ms infinite; }
+/* 九宫格：按顺序列位并依次错开闪烁（原来按 #psSq1~#psSq9 写，
+   拆页时 id 丢了，动画就整组停住，这里改成按第几个子元素匹配） */
+.ps-loader .ps-sq { animation: ps_loader_5191 675ms ease-in-out infinite; }
+.ps-loader .ps-sq:nth-child(1) { margin-top: -25px; margin-left: -25px; animation-delay: 0s; animation-direction: alternate; }
+.ps-loader .ps-sq:nth-child(2) { margin-top: -25px; animation-delay: 75ms; animation-direction: alternate; }
+.ps-loader .ps-sq:nth-child(3) { margin-top: -25px; margin-left: 15px; animation-delay: 150ms; }
+.ps-loader .ps-sq:nth-child(4) { margin-left: -25px; animation-delay: 225ms; }
+.ps-loader .ps-sq:nth-child(5) { animation-delay: 300ms; }
+.ps-loader .ps-sq:nth-child(6) { margin-left: 15px; animation-delay: 375ms; }
+.ps-loader .ps-sq:nth-child(7) { margin-top: 15px; margin-left: -25px; animation-delay: 450ms; }
+.ps-loader .ps-sq:nth-child(8) { margin-top: 15px; animation-delay: 525ms; }
+.ps-loader .ps-sq:nth-child(9) { margin-top: 15px; margin-left: 15px; animation-delay: 600ms; }
 
 /* HUD */
 .realm-hud {
