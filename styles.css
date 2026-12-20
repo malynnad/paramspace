@@ -20,6 +20,10 @@
   --sans: "Helvetica Neue", Inter, -apple-system, BlinkMacSystemFont,
     "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --pad: clamp(20px, 3.6vw, 56px);
+  /* 页头字标：宽度用 em（按 120.96px 字号折算），行高相对 fontSize */
+  --mh-size: clamp(56px, 8.4vw, 132px);
+  --mh-width: 3.365em;
+  --mh-line: 0.86;
 }
 
 * { box-sizing: border-box; }
@@ -222,8 +226,8 @@ img { display: block; max-width: 100%; }
 
 .masthead {
   margin: 0;
-  font-size: clamp(56px, 8.4vw, 132px);
-  line-height: 0.86;
+  font-size: var(--mh-size);
+  line-height: var(--mh-line);
   letter-spacing: -0.045em;
   font-weight: 700;
 }
@@ -235,6 +239,314 @@ img { display: block; max-width: 100%; }
 
 @supports not (-webkit-text-stroke: 1px currentColor) {
   .masthead span { color: var(--ink-2); }
+}
+
+/* 字标背后的量化线场：宽度与单词对齐，上下各留一点呼吸 */
+.masthead-line {
+  position: relative;
+  /* 这里按比例算宽，不再量字号：CSS 宽度先于 JS 生效，指针命中区域不会错位 */
+  width: var(--mh-width);
+  margin-bottom: 1vh;
+  isolation: isolate;
+}
+
+.masthead-line .masthead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* 字标本身不画：只留背后由单元格组成的 PARAM / SPACE，
+   文字仍保留在 DOM 里，供读屏和量尺寸使用 */
+.desk.is-dots .masthead-line .masthead {
+  visibility: hidden;
+}
+
+.masthead-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease 0.15s;
+}
+
+.desk.is-field-on .masthead-field { opacity: 1; }
+
+/* 紧凑模式：不占布局高度，只负责叠在字标上 */
+.id-study.is-compact {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* 线场容器只覆盖两行字形，上下留白由 JS 给的 inset 决定 */
+.id-study.is-compact .id-fields {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--mh-inset, 0px);
+  height: var(--mh-band, 100%);
+}
+
+.desk.is-dots .masthead-field {
+  overflow: visible;
+}
+
+.desk.is-dots .masthead-line {
+  z-index: 2;
+}
+
+.desk.is-dots .shell {
+  position: relative;
+  z-index: 1;
+}
+
+.id-study.is-compact .id-cardwrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--id-top, 0%);
+  height: 0;
+  margin: 0;
+  pointer-events: auto;
+}
+
+.id-study.is-compact .id-card {
+  height: 100%;
+}
+
+.id-study.is-compact .id-cardwrap.is-slot {
+  top: var(--id-top, 0px);
+  height: var(--mh-band, 0px);
+}
+
+.id-study.is-compact .id-plot,
+.id-study.is-compact .id-cardwrap .id-plot,
+.id-study.is-compact .id-cardwrap.is-slot .id-plot {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.id-study.is-compact .id-card { touch-action: auto; }
+.id-study.is-compact .id-card:focus-visible { outline: none; }
+
+/* --slot：0 = PARAM（大写字高），1 = SPACE（大写 + 下缘） */
+
+/* ---------- about：点阵人像 ---------- */
+.info-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: calc(58px + clamp(28px, 5vh, 56px)) var(--pad) clamp(40px, 6vh, 72px);
+}
+
+.info-main { min-width: 0; }
+
+.info-kicker {
+  margin: 0 0 22px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+}
+
+.info-kicker .sym { color: var(--accent); }
+
+.info-title {
+  margin: 0;
+  font-size: clamp(40px, 5.4vw, 82px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.info-title span {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(241, 240, 236, 0.6);
+}
+
+.info-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px 24px;
+  margin-top: clamp(30px, 4vh, 46px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.info-fact span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.info-fact b {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.info-facts .dotportrait-hint {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+/* 人像：sticky 停在右侧，点阵跟随指针轻微让开 */
+.dotportrait {
+  position: sticky;
+  top: calc(58px + 24px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(72vh, 680px);
+}
+
+.dotportrait-frame {
+  position: relative;
+  height: min(64vh, 620px);
+  aspect-ratio: 1 / 1;
+  max-width: 100%;
+  margin-inline: auto;
+  /* 图片解码完成前先用点阵底纹占位，避免整块看起来是空的 */
+  background-image: radial-gradient(rgba(241, 240, 236, 0.06) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+  background-position: center;
+}
+
+.dotportrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed var(--line-soft);
+  border-radius: 10px;
+}
+
+.dotportrait.is-ready .dotportrait-frame {
+  background-image: none;
+}
+
+.dotportrait.is-ready .dotportrait-frame::before { content: none; }
+
+/* 双击打开（file://）时的兜底：原图不动，用渐变遮罩挖成点阵 */
+.dotportrait-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: crosshair;
+  --dot-cols: 96;
+  --dot-rows: 96;
+  --dot-hx: 50;
+  --dot-hy: 38;
+  --dot-glow: 0;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 44%, transparent 52%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 44%, transparent 52%);
+  -webkit-mask-position: 50% 50%;
+  mask-position: 50% 50%;
+  -webkit-mask-size: calc(100% / var(--dot-cols) * 1.9) calc(100% / var(--dot-rows) * 1.9);
+  mask-size: calc(100% / var(--dot-cols) * 1.9) calc(100% / var(--dot-rows) * 1.9);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+.dotportrait-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  /* 保留原图的彩色，点阵里透出冷暖，比纯灰更活 */
+  filter: brightness(1.08) contrast(1.1) saturate(1.15);
+  /* 静态时整体是均匀的柔光；指针进入后逐点变亮 */
+  opacity: calc(0.66 + var(--dot-glow) * 0.3);
+  -webkit-mask-image: radial-gradient(
+    circle at calc(var(--dot-hx) * 1%) calc(var(--dot-hy) * 1%),
+    rgba(0, 0, 0, calc(0.5 + var(--dot-glow) * 0.5)) 0,
+    rgba(0, 0, 0, calc(0.72 + var(--dot-glow) * 0.28)) 30%,
+    #000 62%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle at calc(var(--dot-hx) * 1%) calc(var(--dot-hy) * 1%),
+    rgba(0, 0, 0, calc(0.5 + var(--dot-glow) * 0.5)) 0,
+    rgba(0, 0, 0, calc(0.72 + var(--dot-glow) * 0.28)) 30%,
+    #000 62%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+}
+
+.dotportrait canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.dotportrait-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.dotportrait.is-broken .dotportrait-frame {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+.dotportrait.is-broken .dotportrait-frame::after {
+  content: "image unavailable";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1080px) {
+  .info-wrap { grid-template-columns: minmax(0, 1fr); }
+  .dotportrait { position: relative; top: 0; order: -1; min-height: 0; }
+  .dotportrait-frame { max-width: 520px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead-field { transition: none; opacity: 1; }
 }
 
 /* 表格 */
@@ -263,42 +575,70 @@ img { display: block; max-width: 100%; }
   font-size: 12.5px;
   color: var(--ink-2);
   border-bottom: 1px solid var(--line-soft);
-  transition: color 0.3s ease, background 0.3s ease, padding 0.4s var(--ease);
+  isolation: isolate;
+  transition: color 0.3s ease, padding 0.45s var(--ease);
+}
+
+/* 悬停反白块：拉伸铺开、回缩收起，文字始终压在上面 */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: 50% 50%;
+  transition: transform 0.36s cubic-bezier(0.22, 0.68, 0.16, 1);
+}
+
+.row > span {
+  transition: transform 0.45s var(--ease), color 0.3s ease, opacity 0.3s ease;
 }
 
 .row .name {
   color: var(--ink);
   font-size: 13.5px;
   letter-spacing: 0.01em;
+  transition-delay: 20ms;
 }
 
 .row .num { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .row .date { font-variant-numeric: tabular-nums; }
+.row .go { transition-delay: 60ms; }
 
 .row .go {
   justify-self: end;
   opacity: 0;
   transform: translateX(-6px);
   transition: opacity 0.3s ease, transform 0.4s var(--ease);
+  transition-delay: 0ms;
 }
 
 .row:hover,
-.row.is-active {
-  background: var(--ink);
+.row:focus-visible {
   color: #16160f;
   padding-left: 16px;
   padding-right: 16px;
 }
 
+.row:hover,
+.row:focus-visible { z-index: 1; }
+
+.row:hover::before,
+.row:focus-visible::before { transform: scaleY(1); }
+
+.row:hover .num,
+.row:focus-visible .num { transform: translateX(-2px); }
+
 .row:hover .name,
-.row.is-active .name { color: #0b0b0c; }
+.row:focus-visible .name { color: #0b0b0c; transform: translateX(2px); }
 .row:hover .num,
 .row:hover .date,
-.row.is-active .num,
-.row.is-active .date { color: rgba(11, 11, 12, 0.55); }
+.row:focus-visible .num,
+.row:focus-visible .date { color: rgba(11, 11, 12, 0.55); }
 
 .row:hover .go,
-.row.is-active .go { opacity: 1; transform: none; color: #0b0b0c; }
+.row:focus-visible .go { opacity: 1; transform: none; color: #0b0b0c; }
 
 /* 终端输入 */
 .shell {
@@ -415,11 +755,25 @@ img { display: block; max-width: 100%; }
 
 .preview-meta b { color: var(--ink); font-weight: 500; }
 
+/* 悬停切行时，右侧文字做一次轻微上浮 */
+.preview-text { transition: opacity 0.32s ease, transform 0.45s var(--ease); }
+.preview-text.swap { opacity: 0; transform: translateY(6px); }
+
 .preview-excerpt {
   margin: 14px 0 0;
   font-size: 13px;
   line-height: 1.75;
   color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row::before { transition: none; }
+  .row > span,
+  .row:hover .name,
+  .row:hover .num,
+  .preview,
+  .shot,
+  .preview-text { transition: none; transform: none; }
 }
 
 .preview-open {

@@ -90,7 +90,10 @@
       '<div class="desk">' +
         '<section class="desk-main">' +
           '<p class="cmdline"><span class="sym">➜</span><span class="path">~/collector</span> paramspace ls --all</p>' +
-          '<h1 class="masthead">PARAM<br><span>SPACE</span></h1>' +
+          '<div class="masthead-line" id="mastheadField">' +
+            '<h1 class="masthead">PARAM<br><span>SPACE</span></h1>' +
+            '<div class="masthead-field" aria-hidden="true"><div class="id-study is-compact"><div class="id-fields"></div></div></div>' +
+          "</div>" +
           '<form class="shell" id="shell" autocomplete="off">' +
             '<div class="shell-out" id="shellOut"><p class="dim">ParamSpace shell — 输入 help 查看可用命令</p></div>' +
             '<label class="shell-line"><span class="ps1">➜ ~</span>' +
@@ -109,7 +112,7 @@
           "</div>" +
           '<div class="preview-meta"><span><b id="shotName">' + esc(PS.shortTitle(first.title)) + "</b></span>" +
             '<span id="shotStack">' + esc(first.stack) + '</span><span id="shotDate">' + fmtDate(first.date) + "</span></div>" +
-          '<p class="preview-excerpt" id="shotExcerpt">' + first.excerpt + "</p>" +
+          '<div class="preview-text" id="shotText"><p class="preview-excerpt" id="shotExcerpt">' + first.excerpt + "</p></div>" +
           '<a class="preview-open" id="shotOpen" href="#/collector/' + first.slug + '">open case study ↗</a>' +
           '<p class="preview-tip">命令行输入 <code>help</code> 获得帮助。</p>' +
         "</aside>" +
@@ -133,8 +136,139 @@
       "</div>";
 
     bindDesk();
+    bindMastheadField();
     PS.mountShell("shell", "shellInput", "shellOut");
     bindGlobe();
+  }
+
+  /* 把首页的量化线场缩进 PARAM / SPACE 两个字标背后 */
+  function bindMastheadField() {
+    var host = document.getElementById("mastheadField");
+    if (!host || !PS.IdentityField) return;
+
+    var fields = host.querySelector(".id-fields");
+    var title = host.querySelector(".masthead");
+    if (!fields || !title) return;
+
+    var stopField = null;
+    var lastKey = "";
+
+    function remountIfChanged() {
+      if (measureKey() === lastKey) return;
+      mountField();
+    }
+
+    function measureKey() {
+      var t = glyphBoxes();
+      return Math.round(t.width) + "x" + Math.round(t.capsH) + "x" + Math.round(t.band);
+    }
+
+    function rangeBox(node) {
+      if (!node) return { width: 0, height: 0 };
+      var rg = document.createRange();
+      rg.selectNodeContents(node);
+      return rg.getBoundingClientRect();
+    }
+
+    /* 真实字形框：line-height 和负字距会让 span 的盒子比字形高出一截，
+       直接量 span 会把 SPACE 挤出标题容器，线场整块错位 */
+    function glyphBoxes() {
+      var span = title.querySelector("span");
+      var node = span.firstChild;
+      var width = 0;
+      if (node && node.nodeType === 3) {
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        width = range.getBoundingClientRect().width;
+      }
+      var cs = window.getComputedStyle(title);
+      /* 字号 + 负字距 → 两行字标的视觉宽度，CSS 里的 --mh-width 也按这个比例 */
+      var fsNow = parseFloat(cs.fontSize) || 0;
+      var lsNow = parseFloat(cs.letterSpacing) || 0;
+      var ratio = (7 * 0.7222 + 5 * 0.6667 - 10 * (lsNow / (fsNow || 1))) / 7;
+      if (ratio > 0) host.parentNode.style.setProperty("--mh-width", ratio.toFixed(3) + "em");
+      var fs = parseFloat(cs.fontSize) || 0;
+      var lh = parseFloat(cs.lineHeight);
+      if (!(lh > 0)) lh = fs ? fs : 0;
+      var box = host.getBoundingClientRect();
+      width = Math.round(width || box.width);
+      /* 量字形本身：跳开 line-height 和几乎不可见的文字，盒子会和视觉高度对不上 */
+      var capsH = Math.round(rangeBox(span.firstChild).height || span.getBoundingClientRect().height);
+      /* 两行字标之间的基线距离 */
+      var pitch = Math.round(lh || capsH * 0.86);
+      /* 字标行只占 pitch + capsH；shell 输入框上方那块留白也一并让给矩阵 */
+      var shell = host.parentNode.querySelector(".shell");
+      var gap = 0;
+      if (shell) {
+        var sTop = shell.getBoundingClientRect().top;
+        gap = Math.max(0, Math.round(sTop - box.top) - Math.round(pitch + capsH));
+      }
+      var totalH = Math.round(pitch + capsH) + gap;
+      /* 采样时用同一个字体族，字宽比例才能和真实字标对上 */
+      var font = [cs.fontStyle, cs.fontWeight, "200px", cs.fontFamily].join(" ");
+      return {
+        width: width,
+        capsH: capsH,
+        pitch: pitch,
+        band: totalH,
+        totalH: totalH,
+        gap: gap,
+        spacing: (parseFloat(cs.letterSpacing) || 0).toFixed(2) + "px",
+        font: font
+      };
+    }
+
+    function mountField() {
+      if (stopField) stopField();
+      stopField = null;
+      /* 重排时清掉上一轮的卡片，避免重叠 */
+      fields.textContent = "";
+
+      var g = glyphBoxes();
+      if (g.width < 40 || g.capsH < 20 || g.band < 40) return;
+
+      /* 矩阵铺满整块：两行字标 + shell 上方留白 */
+      host.style.setProperty("--mh-band", g.band + "px");
+      /* 卡片挂载时就拿到最终尺寸，布局首帧不会按默认宽高比量错 */
+      fields.style.setProperty("--mh-band", g.band + "px");
+
+      stopField = PS.IdentityField.mount(host, [
+        {
+          word: "PARAM SPACE",
+          text: "PARAM SPACE",
+          font: g.font,
+          spacing: g.spacing,
+          seed: 3,
+          mode: "dots",
+          sizing: "fit",
+          slot: 0,
+          fit: { w: g.width, h: g.band },
+          bg: "transparent",
+          ink: "#f1f0ec",
+          detect: "#267dff"
+        }
+      ]);
+      var desk = host.closest(".desk");
+      desk.classList.add("is-field-on");
+      desk.classList.add("is-dots");
+      lastKey = measureKey();
+    }
+
+    mountField();
+
+    /* 字号随视口缩放，量到的字标尺寸变了才需要重挂，否则带子和字形会错位 */
+    var frame = 0;
+    PS.listen(window, "resize", function () {
+      if (frame) return;
+      frame = requestAnimationFrame(function () {
+        frame = 0;
+        remountIfChanged();
+      });
+    });
+    PS.onCleanup(function () {
+      if (frame) cancelAnimationFrame(frame);
+      if (stopField) stopField();
+    });
   }
 
   function bindDesk() {
@@ -148,14 +282,22 @@
     var shotDate = document.getElementById("shotDate");
     var shotExcerpt = document.getElementById("shotExcerpt");
     var shotOpen = document.getElementById("shotOpen");
+    var shotText = document.getElementById("shotText");
+    var preview = app.querySelector(".preview");
     var rows = Array.prototype.slice.call(app.querySelectorAll(".row"));
 
-    if (!shot) return;
+    if (!shot || !preview) return;
 
-    function select(i) {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var track = window.matchMedia("(hover: hover)").matches && !calm;
+    var current = 0;
+    var swapTimer = 0;
+
+    function select(i, animate) {
       var p = list[i];
       if (!p) return;
-      rows.forEach(function (r, j) { r.classList.toggle("is-active", j === i); });
+      if (i === current && animate) return;
+      current = i;
       shot.classList.remove("is-on");
       var img = new Image();
       img.onload = function () {
@@ -164,6 +306,29 @@
         requestAnimationFrame(function () { shot.classList.add("is-on"); });
       };
       img.src = p.img;
+      if (!animate) {
+        fill(p, i);
+        shotText.classList.remove("swap");
+        return;
+      }
+      /* 文字先下沉淡出，再换内容上浮回来 */
+      shot.classList.add("swap");
+      shotText.classList.add("swap");
+      if (swapTimer) {
+        clearTimeout(swapTimer);
+        swapTimer = 0;
+      }
+      swapTimer = setTimeout(function () {
+        swapTimer = 0;
+        fill(p, i);
+        requestAnimationFrame(function () {
+          shot.classList.remove("swap");
+          shotText.classList.remove("swap");
+        });
+      }, 110);
+    }
+
+    function fill(p, i) {
       shotTag.textContent = "case " + PS.pad(i + 1) + " · " + p.tag;
       shotName.textContent = PS.shortTitle(p.title);
       shotStack.textContent = p.stack;
@@ -174,9 +339,15 @@
 
     rows.forEach(function (row) {
       var i2 = Number(row.getAttribute("data-i"));
-      row.addEventListener("mouseenter", function () { select(i2); });
-      row.addEventListener("focus", function () { select(i2); });
+      row.addEventListener("mouseenter", function () { select(i2, track); });
+      row.addEventListener("focus", function () { select(i2, false); });
     });
+
+    if (track) {
+      PS.onCleanup(function () {
+        if (swapTimer) clearTimeout(swapTimer);
+      });
+    }
   }
 
   /* ---------------- 手机球体 ---------------- */

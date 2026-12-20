@@ -9,11 +9,18 @@
   var PS = window.PS;
 
   var GRID = 60;
+  var COLS_COMPACT = 220;
   var SEGS = 30;
   var SEGS_N = GRID * SEGS;
+  /* 检测场分辨率：与线场网格解耦，紧凑模式也沿用这套坐标 */
+  var W_FIELD = GRID;
+  var H_FIELD = SEGS * 2;
   var SS = 5;
   var SCRATCH = GRID * SS;
-  var CUTS = [0.12, 0.42, 0.89];
+  var CUTS = [0.1, 0.36, 0.84];
+  /* 紧凑模式（嵌在字标里）：色阶更高更细，避免小带高下糊成色块 */
+  var CUTS_COMPACT = [0.18, 0.5, 0.9];
+  var LEVEL_W_COMPACT = 1;
   var LEVEL_W = [0.38, 1.12, 2.28, 3.8];
   var LEVEL_O = [0.15, 0.64, 0.93, 1];
   var PLOT_ASPECT = 3;
@@ -53,6 +60,48 @@
 
   function hexToRgb(h) {
     return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  }
+
+  /* ---------------- 紧凑模式：按目标框反推字号，让字标正好铺满 ---------------- */
+  function fitCompact(card, mark) {
+    /* 紧凑模式：网格按目标框铺满，横向列数固定，纵向行数跟着宽高比走 */
+    var fw = card.fit.w > 0 ? card.fit.w : 1;
+    var fh = card.fit.h > 0 ? card.fit.h : PLOT_ASPECT;
+    var cols = COLS_COMPACT;
+    var rows = clampInt(Math.round((cols * fh) / fw), 4, 400);
+    card.mainCols = cols;
+    card.mainRows = rows;
+    card.cuts = CUTS_COMPACT;
+    card.levelW = LEVEL_W_COMPACT;
+    card.colW = 0;
+    card.cells = card.mainCols * card.mainRows;
+    var cells = card.mainCols * card.mainRows;
+    card.segVals = new Float32Array(cells);
+    card.ox = new Float32Array(cells);
+    card.oy = new Float32Array(cells);
+    card.vx = new Float32Array(cells);
+    card.vy = new Float32Array(cells);
+    card.tgtX = new Float32Array(cells);
+    card.tgtY = new Float32Array(cells);
+
+    try {
+      card.table = sampleTableInto(mark, rows, cols, {
+        font: mark.font,
+        words: mark.words,
+        spacing: mark.spacing,
+        aspect: fw / fh
+      });
+    } catch (e) {
+      /* 保留原表，绘制时按行取模 */
+    }
+  }
+
+  function clampInt(v, a, b) {
+    return v < a ? a : v > b ? b : v;
+  }
+
+  function clamp(v, a, b) {
+    return v < a ? a : v > b ? b : v;
   }
 
   /* ---------------- 一次性采样：字标 → 60×60 Rec.709 亮度表 ---------------- */
@@ -99,10 +148,160 @@
     return table;
   }
 
+  /* 采样到指定行数；紧凑模式用它把字标压成一条横带。
+     font 传页面实际使用的字体，字形才和真实字标对得上；行高也由调用方给定 */
+  function sampleTableInto(mark, rows, cols, opt) {
+    opt = opt || {};
+    var cv = document.createElement("canvas");
+    cv.width = SCRATCH;
+    cv.height = SCRATCH;
+    var ctx = cv.getContext("2d", { willReadFrequently: true });
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, SCRATCH, SCRATCH);
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.font = opt.font || "900 200px Arial, Helvetica, sans-serif";
+    if (opt.spacing && "letterSpacing" in ctx) {
+      /* 浏览器支持时才生效；不支持就按默认字距，盒子会略宽 */
+      try { ctx.letterSpacing = opt.spacing; } catch (e) { /* 忽略 */ }
+    }
+
+    /* 逐词量宽；整句放不进可用比例就按词折行，取更贴近框的一组 */
+    var words = (opt.words && opt.words.length ? opt.words : [opt.text || mark.word]).slice();
+    var wordW = words.map(function (w) { return ctx.measureText(w).width; });
+    var spaceW = ctx.measureText(" ").width;
+    var capsH = 144;
+    var lineGap = 0.18;
+    var aspect = opt.aspect > 0 ? opt.aspect : PLOT_ASPECT;
+
+    function lineText(from, to) {
+      return words.slice(from, to).join(" ");
+    }
+    function lineWidth(from, to) {
+      var w = 0;
+      for (var k = from; k < to; k++) w += wordW[k];
+      return w + spaceW * (to - from - 1);
+    }
+    function blockOf(cuts) {
+      var widest = 0;
+      for (var k = 0; k + 1 < cuts.length; k++) {
+        widest = Math.max(widest, lineWidth(cuts[k], cuts[k + 1]));
+      }
+      var n = cuts.length - 1;
+      return { w: widest, h: n * capsH + (n - 1) * capsH * lineGap, n: n };
+    }
+    /* 候选排法：一行放完，或每个词各占一行；取更贴近可用比例的一组 */
+    var candidates = [[0, words.length]];
+    for (var gi = 0; gi < words.length; gi++) candidates.push([gi, gi + 1]);
+    var best = null, bestErr = Infinity;
+    for (var s = 0; s < candidates.length; s++) {
+      var cuts = [];
+      var step = candidates[s][1] - candidates[s][0];
+      for (var q = 0; q < words.length; q += step) {
+        cuts.push(q);
+        cuts.push(Math.min(words.length, q + step));
+      }
+      var b2 = blockOf(cuts);
+      var err = Math.abs(Math.log(b2.w / b2.h / aspect));
+      if (err < bestErr) {
+        bestErr = err;
+        best = { cuts: cuts, block: b2 };
+      }
+    }
+    var rowsText = [];
+    for (var c2 = 0; c2 + 1 < best.cuts.length; c2++) {
+      rowsText.push(lineText(best.cuts[c2], best.cuts[c2 + 1]));
+    }
+    var widestW = best.block.w;
+    var blockH = best.block.h;
+
+    /* 等比缩放到框内（contain）：不变形，也不裁切 */
+    /* 按一条真实边来拟合：横向要么受宽约束，要么受高约束，
+       否则字标只占到可用框的一半甚至更少 */
+    var targetW = SCRATCH * 0.92;
+    var targetH = SCRATCH * (SCRATCH / aspect) * 0.94;
+    if (targetH > SCRATCH * 0.92) {
+      targetH = SCRATCH * 0.92;
+      targetW = Math.min(targetW, targetH * aspect);
+    }
+    var scale = Math.min(targetW / widestW, targetH / blockH);
+    var drawW = widestW * scale;
+    var drawH = blockH * scale;
+    var boxW = Math.max(4, Math.round(drawW));
+    var boxH = Math.max(4, Math.round(drawH));
+    var top = clampInt(Math.round((SCRATCH - boxH) / 2), 0, SCRATCH - boxH);
+    var left = clampInt(Math.round((SCRATCH - boxW) / 2), 0, SCRATCH - 1);
+
+    var lineStep = (capsH + capsH * lineGap) * scale;
+    for (var t2 = 0; t2 < rowsText.length; t2++) {
+      var lw = lineWidth(best.cuts[t2], best.cuts[t2 + 1]) * scale;
+      ctx.save();
+      ctx.translate(
+        SCRATCH / 2 + (lw - boxW) / 2,
+        top + t2 * lineStep + (capsH * scale) / 2
+      );
+      ctx.scale(scale, scale);
+      ctx.fillText(rowsText[t2], 0, 0);
+      ctx.restore();
+    }
+
+    var img = ctx.getImageData(0, 0, SCRATCH, SCRATCH).data;
+
+    /* 每个格子按它覆盖的真实面积取平均：格子只有一两个像素宽时，
+       格子中心那一个采样点很容易落在字母腹腔里，只剩竖条纹。
+       这里按整数像素边界累加整行前缀和，格子再窄也能拿到覆盖率。 */
+    var stride = SCRATCH + 1;
+    var prefix = new Float32Array(stride * stride);
+    for (var py = 0; py < SCRATCH; py++) {
+      var s = 0;
+      var out = (py + 1) * stride;
+      var prev = py * stride;
+      prefix[out] = prefix[prev];
+      for (var px = 0; px < SCRATCH; px++) {
+        var o = (py * SCRATCH + px) * 4;
+        s += 0.2126 * img[o] + 0.7152 * img[o + 1] + 0.0722 * img[o + 2];
+        prefix[out + px + 1] = prefix[prev + px + 1] + s;
+      }
+    }
+    var table = new Float32Array(cols * rows);
+    var rowPx = boxH / rows;
+    var cW = boxW / cols;
+    for (var r = 0; r < rows; r++) {
+      var y0 = top + r * rowPx;
+      var y1 = y0 + rowPx;
+      var ry0 = clampInt(Math.floor(y0), 0, SCRATCH);
+      var ry1 = clampInt(Math.ceil(y1), 0, SCRATCH);
+      for (var c = 0; c < cols; c++) {
+        var x0 = left + c * cW;
+        var x1 = x0 + cW;
+        var rx0 = clampInt(Math.floor(x0), 0, SCRATCH);
+        var rx1 = clampInt(Math.ceil(x1), 0, SCRATCH);
+        if (rx1 <= rx0 || ry1 <= ry0) {
+          var mx = clampInt(Math.round(x0 + cW * 0.5), 0, SCRATCH - 1);
+          var my = clampInt(Math.round(y0 + rowPx * 0.5), 0, SCRATCH - 1);
+          var mi = (my * SCRATCH + mx) * 4;
+          table[r * cols + c] =
+            (0.2126 * img[mi] + 0.7152 * img[mi + 1] + 0.0722 * img[mi + 2]) / 255;
+          continue;
+        }
+        var area = (x1 - x0) * (y1 - y0);
+        var sum =
+          prefix[ry1 * stride + rx1] - prefix[ry1 * stride + rx0] -
+          prefix[ry0 * stride + rx1] + prefix[ry0 * stride + rx0];
+        if (area <= 0) area = (rx1 - rx0) * (ry1 - ry0);
+        table[r * cols + c] = clamp(sum / (area * 255), 0, 1);
+      }
+    }
+    cv.width = 0;
+    cv.height = 0;
+    return table;
+  }
+
   /* ---------------- 挂载 ---------------- */
   function mount(root, marks) {
     var doc = document;
-    var cardsHost = root.querySelector(".id-cards");
+    var cardsHost = root.querySelector(".id-cards, .id-fields");
     if (!cardsHost) return function () {};
 
     var testCv = doc.createElement("canvas");
@@ -138,7 +337,15 @@
     marks.forEach(function (mark, mi) {
       var wrap = doc.createElement("figure");
       wrap.className = "id-cardwrap";
-      wrap.setAttribute("style", "--card-det:" + mark.detect);
+      /* 紧凑模式：每个字标只占自己那一行，top 直接给像素偏移 */
+      if (mark.slot != null || mark.fit) wrap.className += " is-slot";
+      wrap.setAttribute(
+        "style",
+        "--card-det:" + mark.detect +
+          (mark.aspect ? ";--id-aspect:" + mark.aspect : "") +
+          (mark.band ? ";--id-band:" + mark.band + "px" : "") +
+          (mark.top != null ? ";--id-top:" + mark.top + (mark.slot != null || mark.fit ? "px" : "%") : "")
+      );
       wrap.innerHTML =
         '<div class="id-card" tabindex="0" role="group" aria-label="' +
           mark.word + ' — quantized line field">' +
@@ -154,12 +361,19 @@
       var card = {
         mark: mark,
         i: mi,
+        compact: !!(mark.slot != null && mark.fit),
+        fit: mark.fit || null,
+        mainCols: GRID,
+        mainRows: SEGS,
         wrap: wrap,
         el: cardEl,
         plot: wrap.querySelector(".id-plot"),
         canvas: cv,
         ctx: cv.getContext("2d"),
         table: null,
+        cells: SEGS_N,
+        cuts: CUTS,
+        levelW: 0,
         segVals: new Float32Array(SEGS_N),
         ox: new Float32Array(SEGS_N),
         oy: new Float32Array(SEGS_N),
@@ -167,9 +381,9 @@
         vy: new Float32Array(SEGS_N),
         tgtX: new Float32Array(SEGS_N),
         tgtY: new Float32Array(SEGS_N),
-        means: new Float32Array(GRID * GRID),
-        field: new Float32Array(GRID * GRID),
-        sat: new Float64Array((GRID + 1) * (GRID + 1)),
+        means: new Float32Array(W_FIELD * H_FIELD),
+        field: new Float32Array(W_FIELD * H_FIELD),
+        sat: new Float64Array((W_FIELD + 1) * (H_FIELD + 1)),
         slots: [],
         pulse: 0,
         impX: 0,
@@ -204,6 +418,8 @@
       } catch (err) {
         card.table = null;
       }
+
+      if (card.compact) fitCompact(card, mark);
 
       /* 指针：只存最新坐标，下一帧统一处理；暂停时直接静态重绘 */
       function pausedDraw(card) {
@@ -255,8 +471,11 @@
     var anyBroken = false;
     for (var ci = 0; ci < cards.length; ci++) if (!cards[ci].table) anyBroken = true;
     if (anyBroken) {
-      cardsHost.innerHTML =
-        '<p class="id-fallback">The line field could not be sampled in this browser.</p>';
+      /* 紧凑模式（嵌在标题里）直接收尾，不要塞一整段提示把标题撑开 */
+      if (!root.classList.contains("is-compact")) {
+        cardsHost.innerHTML =
+          '<p class="id-fallback">The line field could not be sampled in this browser.</p>';
+      }
       return function () { offs.forEach(function (f) { f(); }); };
     }
 
@@ -333,24 +552,49 @@
       var ox = card.ox, oy = card.oy, vx = card.vx, vy = card.vy;
       var tx = card.tgtX, ty = card.tgtY;
       if (pulse > 0) {
-        var R = card.cssW / 4;
         var ix = card.impX, iy = card.impY;
-        for (var j = 0; j < SEGS; j++) {
-          var ry = (j * 2 + 1) * rowH;
-          for (var c = 0; c < GRID; c++) {
-            var idx = j * GRID + c;
-            var rx = (c + 0.5) * colW;
-            var dx = rx - ix, dy = ry - iy;
-            var d = Math.sqrt(dx * dx + dy * dy);
-            if (d > 0.001 && d < R) {
-              var infl = 1 - d / R;
-              infl *= infl;
-              var mag = infl * pulse * 25;
-              tx[idx] = (dx / d) * mag;
-              ty[idx] = (dy / d) * mag * 0.58;
-            } else {
-              tx[idx] = 0;
-              ty[idx] = 0;
+        if (card.compact) {
+          /* 圆点矩阵：按实际行列算位移目标，靠近指针的点向外让开 */
+          var reach = Math.min(colW, rowH) * 2.6;
+          var cCols = card.mainCols, cRows = card.mainRows;
+          for (var rr = 0; rr < cRows; rr++) {
+            var cy0 = (rr + 0.5) * rowH;
+            for (var cc = 0; cc < cCols; cc++) {
+              var idc = rr * cCols + cc;
+              var cx0 = (cc + 0.5) * colW;
+              var ddx = cx0 - ix, ddy = cy0 - iy;
+              var dd = Math.sqrt(ddx * ddx + ddy * ddy);
+              if (dd > 0.001 && dd < reach) {
+                var inf = 1 - dd / reach;
+                var mag2 = inf * inf * pulse * reach * 0.85;
+                tx[idc] = (ddx / dd) * mag2;
+                ty[idc] = (ddy / dd) * mag2;
+              } else {
+                tx[idc] = 0;
+                ty[idc] = 0;
+              }
+            }
+          }
+        } else {
+          var R = card.cssW / 4;
+          var cols = card.mainCols;
+          for (var j = 0; j < SEGS; j++) {
+            var ry = (j * 2 + 1) * rowH;
+            for (var c = 0; c < cols; c++) {
+              var idx = j * cols + c;
+              var rx = (c + 0.5) * colW;
+              var dx = rx - ix, dy = ry - iy;
+              var d = Math.sqrt(dx * dx + dy * dy);
+              if (d > 0.001 && d < R) {
+                var infl = 1 - d / R;
+                infl *= infl;
+                var mag = infl * pulse * 25;
+                tx[idx] = (dx / d) * mag;
+                ty[idx] = (dy / d) * mag * 0.58;
+              } else {
+                tx[idx] = 0;
+                ty[idx] = 0;
+              }
             }
           }
         }
@@ -358,8 +602,9 @@
       var steps = Math.min(4, Math.max(1, Math.ceil(dt / (1 / 30))));
       var h = dt / steps;
       var free = pulse === 0;
+      var cells = card.cells;
       for (var s = 0; s < steps; s++) {
-        for (var i = 0; i < SEGS_N; i++) {
+        for (var i = 0; i < cells; i++) {
           var t0 = free ? 0 : tx[i];
           var t1 = free ? 0 : ty[i];
           vx[i] += ((t0 - ox[i]) * 145 - 19 * vx[i]) * h;
@@ -384,31 +629,42 @@
       card.dpr = dpr;
       card.cssW = cssW;
       card.cssH = cssH;
-      card.colW = cssW / GRID;
-      card.rowH = cssH / GRID;
+      card.colW = cssW / card.mainCols;
+      card.rowH = cssH / card.mainRows;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
 
       var colW = card.colW, rowH = card.rowH;
-      var cell = rowH;
+      var cell = Math.min(rowH, colW);
+      /* 紧凑模式：整块由单元格小圆点组成，亮度决定点径，指针靠近时向四周让开 */
+      if (card.compact) {
+        drawDots(card, colW, rowH);
+        return;
+      }
       var segH = 2 * rowH - 0.7;
+      var cuts = card.cuts;
       var table = card.table, segVals = card.segVals;
       var ox = card.ox, oy = card.oy;
       var seed = card.mark.seed;
       var t = card.elapsed;
+      var cols = card.mainCols;
+      var rows = card.mainRows * 2;
+      var rowStride = cols;
+      var nyStep = (rows / SEGS) * 0.16;
+      var nySeed = cols / GRID;
       var paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
       for (var j = 0; j < SEGS; j++) {
         var yTop = j * 2 * rowH + 0.35;
-        var ny = (j * 2 + 1) * 0.16 - t * 0.17;
-        var r0 = j * 2 * GRID;
-        var r1 = (j * 2 + 1) * GRID;
-        for (var c = 0; c < GRID; c++) {
-          var idx = j * GRID + c;
-          var L = (table[r0 + c] + table[r1 + c]) * 0.5;
-          var nz = noise2D(c * 0.15 + seed, ny);
+        var ny = (j * 2 + 1) * nyStep - t * 0.17;
+        var r0 = (j * 2) % rows;
+        var r1 = (j * 2 + 1) % rows;
+        for (var c = 0; c < cols; c++) {
+          var idx = j * cols + c;
+          var L = (table[r0 * rowStride + c] + table[r1 * rowStride + c]) * 0.5;
+          var nz = noise2D(c * 0.15 * nySeed + seed, ny);
           var adj = L * 0.94 + nz * 0.12 * (0.25 + L * 0.75);
           segVals[idx] = adj;
-          var lvl = adj < CUTS[0] ? 0 : adj < CUTS[1] ? 1 : adj < CUTS[2] ? 2 : 3;
+          var lvl = adj < cuts[0] ? 0 : adj < cuts[1] ? 1 : adj < cuts[2] ? 2 : 3;
           var x = (c + 0.5) * colW + ox[idx];
           var y0 = yTop + oy[idx];
           var p = paths[lvl];
@@ -418,11 +674,70 @@
       }
       ctx.lineCap = "butt";
       ctx.strokeStyle = card.inkStr;
+      ctx.globalCompositeOperation = "source-over";
       for (var l = 0; l < 4; l++) {
         ctx.globalAlpha = LEVEL_O[l];
-        ctx.lineWidth = LEVEL_W[l] * cell / 5.25;
+        ctx.lineWidth = card.levelW || LEVEL_W[l] * cell / 5.25;
         ctx.stroke(paths[l]);
       }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    /* ---------- 圆点矩阵：每格一个点，亮度决定点径 ---------- */
+    function drawDots(card, colW, rowH) {
+      var ctx = card.ctx;
+      var table = card.table, segVals = card.segVals;
+      var ox = card.ox, oy = card.oy;
+      var cols = card.mainCols, rows = card.mainRows;
+      if (!table) return;
+      var cell = Math.min(colW, rowH);
+      var seed = card.mark.seed;
+      var t = card.elapsed;
+      /* 屏幕上很小的点用方块更实，稍大一点再用圆 */
+      var round = cell > 2.4;
+      var fill = new Path2D();
+      var square = new Path2D();
+      for (var r = 0; r < rows; r++) {
+        var base = r * cols;
+        for (var c = 0; c < cols; c++) {
+          var idx = base + c;
+          var L = table[idx];
+          if (L < 0.16) {
+            segVals[idx] = L;
+            continue;
+          }
+          var nz = noise2D(c * 0.08 + seed, r * 0.08 - t * 0.12);
+          var rad = cell * (0.16 + L * 0.3) * (0.92 + nz * 0.16);
+          if (rad < 0.3) continue;
+          segVals[idx] = L;
+          var x = (c + 0.5) * colW + ox[idx];
+          var y = (r + 0.5) * rowH + oy[idx];
+          if (round) {
+            if (rad < 1.2) {
+              square.moveTo(x - rad, y - rad);
+              square.lineTo(x + rad, y - rad);
+              square.lineTo(x + rad, y + rad);
+              square.lineTo(x - rad, y + rad);
+              square.closePath();
+            } else {
+              fill.moveTo(x + rad, y);
+              fill.arc(x, y, rad, 0, 6.283185307179586);
+            }
+          } else {
+            square.moveTo(x - rad, y - rad);
+            square.lineTo(x + rad, y - rad);
+            square.lineTo(x + rad, y + rad);
+            square.lineTo(x - rad, y + rad);
+            square.closePath();
+          }
+        }
+      }
+      ctx.fillStyle = card.inkStr;
+      ctx.globalAlpha = 0.95;
+      ctx.fill(fill);
+      ctx.globalAlpha = 0.8;
+      ctx.fill(square);
       ctx.globalAlpha = 1;
     }
 
@@ -430,16 +745,17 @@
     function deposit(field, v, x, y) {
       var x0 = Math.floor(x), y0 = Math.floor(y);
       var fx = x - x0, fy = y - y0;
-      var xa = x0 < 0 ? 0 : x0 > GRID - 1 ? GRID - 1 : x0;
-      var xb = x0 + 1 < 0 ? 0 : x0 + 1 > GRID - 1 ? GRID - 1 : x0 + 1;
-      var ya = y0 < 0 ? 0 : y0 > GRID - 1 ? GRID - 1 : y0;
-      var yb = y0 + 1 < 0 ? 0 : y0 + 1 > GRID - 1 ? GRID - 1 : y0 + 1;
+      var maxX = W_FIELD - 1, maxY = H_FIELD - 1;
+      var xa = x0 < 0 ? 0 : x0 > maxX ? maxX : x0;
+      var xb = x0 + 1 < 0 ? 0 : x0 + 1 > maxX ? maxX : x0 + 1;
+      var ya = y0 < 0 ? 0 : y0 > maxY ? maxY : y0;
+      var yb = y0 + 1 < 0 ? 0 : y0 + 1 > maxY ? maxY : y0 + 1;
       var w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy);
       var w01 = (1 - fx) * fy, w11 = fx * fy;
-      field[ya * GRID + xa] += v * w00;
-      field[ya * GRID + xb] += v * w10;
-      field[yb * GRID + xa] += v * w01;
-      field[yb * GRID + xb] += v * w11;
+      field[ya * W_FIELD + xa] += v * w00;
+      field[ya * W_FIELD + xb] += v * w10;
+      field[yb * W_FIELD + xa] += v * w01;
+      field[yb * W_FIELD + xb] += v * w11;
     }
 
     function spatialPrior(slots, cx, cy) {
@@ -471,6 +787,10 @@
     }
 
     function scan(card, now) {
+      if (card.compact) {
+        card.slots.length = 0;
+        return;
+      }
       var dtScan = Math.max(0.016, (now - card.lastScan) / 1000);
       card.lastScan = now;
       var field = card.field;
@@ -478,24 +798,23 @@
       var colW = card.colW || 1, rowH = card.rowH || 1;
       var segVals = card.segVals, ox = card.ox, oy = card.oy;
       for (var j = 0; j < SEGS; j++) {
-        for (var c = 0; c < GRID; c++) {
-          var idx = j * GRID + c;
+        for (var c = 0; c < card.mainCols; c++) {
+          var idx = j * card.mainCols + c;
           var v = segVals[idx];
-          var gx = c + ox[idx] / colW;
+          var gx = ((c + 0.5) * colW + ox[idx]) / card.cssW * W_FIELD - 0.5;
           var dy = oy[idx] / rowH;
-          deposit(field, v, gx, j * 2 + dy);
-          deposit(field, v, gx, j * 2 + 1 + dy);
+          deposit(field, v, gx, j * 2 + 0.5 + dy);
         }
       }
 
       var sat = card.sat;
-      var W = GRID + 1;
-      for (var r = 1; r <= GRID; r++) {
+      var W = W_FIELD + 1;
+      for (var r = 1; r <= H_FIELD; r++) {
         var rowSum = 0;
-        var frow = (r - 1) * GRID;
+        var frow = (r - 1) * W_FIELD;
         var srow = r * W;
         var prow = (r - 1) * W;
-        for (var q = 1; q <= GRID; q++) {
+        for (var q = 1; q <= W_FIELD; q++) {
           rowSum += field[frow + q - 1];
           sat[srow + q] = sat[prow + q] + rowSum;
         }
@@ -503,13 +822,13 @@
 
       var means = card.means;
       var best = 0;
-      for (var cy = 3; cy <= GRID - 4; cy++) {
-        for (var cx = 3; cx <= GRID - 4; cx++) {
+      for (var cy = 3; cy <= H_FIELD - 4; cy++) {
+        for (var cx = 3; cx <= W_FIELD - 4; cx++) {
           var y0 = cy - 3, y1 = cy + 4, x0 = cx - 3, x1 = cx + 4;
           var sum =
             sat[y1 * W + x1] - sat[y0 * W + x1] - sat[y1 * W + x0] + sat[y0 * W + x0];
           var mean = sum / 49;
-          means[cy * GRID + cx] = mean;
+          means[cy * W_FIELD + cx] = mean;
           if (mean > best) best = mean;
         }
       }
@@ -521,9 +840,9 @@
       }
       var cut = best * 0.48;
       var cands = [];
-      for (var cy2 = 3; cy2 <= GRID - 4; cy2++) {
-        for (var cx2 = 3; cx2 <= GRID - 4; cx2++) {
-          var m2 = means[cy2 * GRID + cx2];
+      for (var cy2 = 3; cy2 <= H_FIELD - 4; cy2++) {
+        for (var cx2 = 3; cx2 <= W_FIELD - 4; cx2++) {
+          var m2 = means[cy2 * W_FIELD + cx2];
           if (m2 < cut) continue;
           cands.push({ cx: cx2, cy: cy2, score: m2 + spatialPrior(slots, cx2, cy2) });
         }
@@ -676,6 +995,8 @@
       var ctx = card.ctx;
       var colW = card.colW, rowH = card.rowH;
       if (colW <= 0) return;
+      var gx = card.cssW / W_FIELD;
+      var gy = card.cssH / H_FIELD;
 
       ctx.strokeStyle = card.detStr;
       ctx.lineWidth = 1;
@@ -685,21 +1006,21 @@
         if (al <= 0.01) continue;
         ctx.globalAlpha = al * 0.8;
         ctx.beginPath();
-        ctx.moveTo((a.cx + 0.5) * colW, (a.cy + 0.5) * rowH);
-        ctx.lineTo((b.cx + 0.5) * colW, (b.cy + 0.5) * rowH);
+        ctx.moveTo((a.cx + 0.5) * gx, (a.cy + 0.5) * gy);
+        ctx.lineTo((b.cx + 0.5) * gx, (b.cy + 0.5) * gy);
         ctx.stroke();
       }
 
-      var corner = Math.max(3, Math.min(colW, rowH) * 2.2);
+      var corner = Math.max(3, Math.min(gx, gy) * 2.2);
       for (i = 0; i < slots.length; i++) {
         var s = slots[i];
         if (s.alpha <= 0.01) continue;
-        var px = (s.cx + 0.5) * colW;
-        var py = (s.cy + 0.5) * rowH;
-        var bx = px - 4.5 * colW;
-        var by = py - 4.5 * rowH;
-        var bw = 9 * colW;
-        var bh = 9 * rowH;
+        var px = (s.cx + 0.5) * gx;
+        var py = (s.cy + 0.5) * gy;
+        var bx = px - 4.5 * gx;
+        var by = py - 4.5 * gy;
+        var bw = 9 * gx;
+        var bh = 9 * gy;
         ctx.globalAlpha = s.alpha;
         ctx.fillStyle = card.detFill;
         ctx.fillRect(bx, by, bw, bh);
@@ -712,7 +1033,7 @@
         ctx.moveTo(bx + bw, by + bh - corner); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw - corner, by + bh);
         ctx.moveTo(bx + corner, by + bh); ctx.lineTo(bx, by + bh); ctx.lineTo(bx, by + bh - corner);
         ctx.stroke();
-        var fs = Math.max(8, Math.min(10, rowH * 1.8));
+        var fs = Math.max(8, Math.min(10, gy * 1.8));
         ctx.font = fs + "px " + MONO;
         ctx.fillStyle = card.detStr;
         ctx.textAlign = "left";

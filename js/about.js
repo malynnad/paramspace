@@ -6,6 +6,8 @@
 
   var PS = window.PS;
 
+  var PORTRAIT_SRC = "assets/oldman-cutout.png";
+
   function renderAbout() {
     document.title = "关于 · ParamSpace";
 
@@ -13,41 +15,28 @@
     var latest = list.length ? PS.fmtDate(list[0].date) : "—";
 
     PS.app.innerHTML =
-      '<section class="id-study" id="idStudy" aria-label="ParamSpace — 量化线场">' +
-        '<div class="id-cards"></div>' +
-        '<footer class="id-foot">' +
-          '<div class="id-facts">' +
-            '<div class="id-fact"><span>collected</span><b>' + PS.pad(list.length) + "</b></div>" +
-            '<div class="id-fact"><span>projects</span><b>' + PS.pad(PS.projects.length) + "</b></div>" +
-            '<div class="id-fact"><span>notes</span><b>' + PS.pad(PS.blog.length) + "</b></div>" +
-            '<div class="id-fact"><span>updated</span><b>' + latest + "</b></div>" +
-            '<div class="id-fact"><span>author</span><b>dannylam</b></div>' +
+      '<section class="info-wrap" aria-label="关于 ParamSpace">' +
+        '<div class="info-main">' +
+          '<p class="info-kicker"><span class="sym">➜</span> ~/about paramspace cat</p>' +
+          '<h1 class="info-title">PARAM<br><span>SPACE</span></h1>' +
+          '<div class="info-facts">' +
+            '<div class="info-fact"><span>collected</span><b>' + PS.pad(list.length) + "</b></div>" +
+            '<div class="info-fact"><span>projects</span><b>' + PS.pad(PS.projects.length) + "</b></div>" +
+            '<div class="info-fact"><span>notes</span><b>' + PS.pad(PS.blog.length) + "</b></div>" +
+            '<div class="info-fact"><span>updated</span><b>' + latest + "</b></div>" +
+            '<div class="info-fact"><span>author</span><b>dannylam</b></div>' +
+            '<p class="dotportrait-hint">把指针移到贴图上，点阵会向外散开一点。</p>' +
           "</div>" +
-        "</footer>" +
+        "</div>" +
+        '<aside class="dotportrait" id="dotPortrait" data-src="' + PORTRAIT_SRC + '" aria-label="点阵人像">' +
+          '<div class="dotportrait-frame"><canvas aria-hidden="true"></canvas></div>' +
+          '<div class="dotportrait-meta"><span>dot field · luminance grid</span><span>oldman-cutout.png</span></div>' +
+        "</aside>" +
       "</section>";
 
-    var marks = [
-      {
-        word: "PARAM",
-        seed: 3,
-        scale: 0.92,
-        bg: "transparent",
-        ink: "#f1f0ec",
-        detect: "#267dff"
-      },
-      {
-        word: "SPACE",
-        seed: 29,
-        scale: 0.92,
-        bg: "transparent",
-        ink: "#c8f751",
-        detect: "#1d4fd8"
-      }
-    ];
-
-    var el = document.getElementById("idStudy");
-    if (el && PS.IdentityField) {
-      PS.onCleanup(PS.IdentityField.mount(el, marks));
+    var el = document.getElementById("dotPortrait");
+    if (el && PS.DotPortrait) {
+      PS.onCleanup(PS.DotPortrait.mount(el, { accent: "#f1f0ec", revealMs: 1200 }));
     }
   }
 
