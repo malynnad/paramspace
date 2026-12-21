@@ -46,5 +46,39 @@ window.PROJECTS = [
       { text: "AtomGit", href: "https://gitcode.com/DannyLam/dbook" },
       { text: "Gitee", href: "https://gitee.com/dannylam/dbook" }
     ]
+  },
+  {
+    slug: "collect",
+    platform: "browser",
+    title: "Collect",
+    year: "2026",
+    summary: "Chrome / Edge（Manifest V3）扩展：按顺序收集当前漫画章节的图片，筛选、拼接并打包为图片型 EPUB。",
+    readme: `
+      <h3>功能概览</h3>
+      <ul>
+        <li><strong>章节探测：</strong>工具栏弹窗读取当前标签页，展示命中的适配器、书名、章节与图片数量；支持填写自定义 CSS 图片选择器并按域名记住。</li>
+        <li><strong>预览与整理：</strong>条漫式连续预览，可勾选排除、移动、四色标记、分组、设置封面，以及追加网络图片、本地文件或选集清单。</li>
+        <li><strong>跨页拼接：</strong>确认导出后会保存「拼接草稿」。下一页勾选「拼接上一页」，即可把多页内容接成一本 EPUB，并在预览区按来源页区分后统一编排。</li>
+        <li><strong>本地生成 EPUB：</strong>纯 JavaScript 完成图片读取、EPUB 3 组装和 ZIP 打包，生成带书名、作者、封面与目录的图片型电子书，无需外部服务。</li>
+      </ul>
+
+      <h3>下载与安装</h3>
+      <p>下载发布包并解压，打开 <code>chrome://extensions/</code> 或 <code>edge://extensions/</code>，开启「开发人员模式」，点击「加载解压缩的扩展」，选择解压得到的 <code>Collect</code> 文件夹。</p>
+      <div class="links"><a href="./assets/downloads/Collect-v0.1.0.zip" download>下载 Collect v0.1.0（ZIP）</a></div>
+
+      <h3>适配与实现</h3>
+      <ul>
+        <li><strong>站点适配：</strong>内置 songzi、manwaut 与集英社百万漫画适配器；通用模式扫描 <code>img</code>、懒加载属性与 <code>srcset</code>，过滤导航、广告位和小图。站点改版后也可能通过自定义选择器补充。</li>
+        <li><strong>数据流：</strong><code>popup.js</code> 通过 <code>content/content.js</code> 探测并读取页面；<code>export.js</code> 负责预览、缓存、选集与导出；<code>lib/epub.js</code> 和 <code>lib/zip.js</code> 负责最终文件生成。</li>
+      </ul>
+      `,
+    stack: [
+      "JavaScript",
+      "Chrome Extension",
+      "Manifest V3",
+      "EPUB 3",
+      "IndexedDB"
+    ],
+    links: []
   }
 ];
