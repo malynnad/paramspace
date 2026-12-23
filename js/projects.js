@@ -13,6 +13,7 @@
     { key: "desktop", label: "桌面 / 脚本", note: "本地跑的工具" },
     { key: "cli", label: "命令行工具", note: "终端里用的" },
     { key: "web", label: "Web 服务", note: "需要部署起来的服务" },
+    { key: "windows", label: "Windows 桌面", note: "面向 Windows 10+ 的桌面应用" },
     { key: "browser", label: "浏览器扩展", note: "装在 Chrome / Edge 里的本地扩展" }
   ];
 

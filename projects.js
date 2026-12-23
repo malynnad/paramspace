@@ -50,6 +50,45 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "dbooks",
+    platform: "windows",
+    title: "dbooks",
+    year: "2026",
+    summary: "基于 Wenku8 Flutter 0.5.6 定制的 Windows 本地电子书阅读器，专注本地书籍管理、离线阅读与笔记导出。",
+    readme: `
+      <h3>功能概览</h3>
+      <ul>
+        <li><strong>多格式本地导入：</strong>TXT、EPUB、MOBI / AZW / AZW3 / PRC、PDF、FB2、DOC / DOCX、RTF、HTML、Markdown，支持 ZIP 批量导入。</li>
+        <li><strong>立体书架与双栏浏览：</strong>左侧立体书架配合翻页动效，右侧列表联动，可按分类、阅读状态和来源筛选，并合并同系列分卷。</li>
+        <li><strong>双内核阅读器：</strong>PDF 使用 pdfrx / PDFium 矢量渲染与按需加载；EPUB、MOBI、TXT 通过 foliate-js（WebView2）统一排版，图片型 MOBI 会自动识别为固定版式。</li>
+        <li><strong>阅读进度与标注：</strong>按书保存章节、页码和百分比进度，重新打开自动恢复；支持书签、批注、章节内搜索、全书搜索和长按摘录。</li>
+        <li><strong>笔记导出与备份：</strong>书签库按书分组导出 A4 档案风 PDF，文字可选中搜索；书籍、分类和偏好可通过纯文件方式备份与恢复。</li>
+      </ul>
+
+      <h3>下载与仓库</h3>
+      <p>当前仓库提供 Windows 端源码与 MSI 构建脚本，暂未发布现成安装包。获取源码后可运行 <code>flutter build windows --release</code> 构建 <code>dbooks.exe</code>，也可以用 WiX Toolset v3 配合 <code>installer/build_msi.ps1</code> 生成单文件 MSI。</p>
+
+      <h3>项目约束</h3>
+      <ul>
+        <li><strong>仅 Windows 10+：</strong>只构建 Windows x64，已移除 Android / iOS / 鸿蒙入口，以及在线书源、云同步与账号体系。</li>
+        <li><strong>技术栈：</strong>Flutter 3.50、Dart SDK <code>^3.11.3</code>、WebView2、pdfrx / PDFium、foliate-js，当前版本 <code>0.6.2+2280</code>。</li>
+      </ul>
+      `,
+    stack: [
+      "Dart",
+      "Flutter",
+      "Windows",
+      "WebView2",
+      "EPUB",
+      "PDF"
+    ],
+    links: [
+      { text: "GitHub 仓库", href: "https://github.com/malynnad/dbooks", type: "primary" },
+      { text: "下载源码 ZIP", href: "https://github.com/malynnad/dbooks/archive/refs/heads/main.zip" },
+      { text: "版本说明", href: "https://github.com/malynnad/dbooks/blob/main/CHANGELOG.md" }
+    ]
+  },
+  {
     slug: "collect",
     platform: "browser",
     title: "Collect",
