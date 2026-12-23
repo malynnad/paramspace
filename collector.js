@@ -1,9 +1,44 @@
 /* 收藏栏目数据：值得看的工具与开源项目，供 js/collector.js 渲染 */
 window.COLLECTOR = [
   {
+    slug: "animateicons",
+    img: "assets/animateicons.png",
+    stack: "TypeScript · Motion",
+    title: "animateicons",
+    tag: "图标资源",
+    date: "2026-12-24",
+    minutes: 6,
+    excerpt: "大多数图标库只提供静态SVG，AnimateIcons 在 Lucide、Huge 图标基础上，为每一枚图标内置手工调校的悬停动效，多框架兼容，同时完整支持 shadcn CLI 与 MCP AI Agent 调用。",
+    body: `<p>AnimateIcons 是一套 MIT 开源的动画图标集合，合计 1500+ 枚图标，分为两套风格：简约干净的 Lucide 系列，适合普通产品界面；粗重醒目的 Huge 系列，偏向仪表盘、富交互后台。全部图标默认鼠标悬浮就播放微动画，尺寸、颜色、动画时长都支持参数自定义，并且会自动尊重系统减弱动效设置。</p>
+
+  <h3>核心特色</h3>
+
+  <ul>
+    <li><strong>双图标体系。</strong>包含 999 个 Lucide 简约线条图标，501 个 Huge 粗体图标，共享同一套动效系统，覆盖导航、按钮、播放器、购物卡片等业务场景。</li>
+    <li><strong>全框架支持。</strong>提供 React、Vue3/Nuxt、Angular、Vanilla JS / Web Component 多版本，同一套图标动画行为在各个框架表现保持一致。</li>
+    <li><strong>shadcn 工作流。</strong>兼容 shadcn CLI，可单文件复制组件到本地项目，不强制引入完整 npm 大包，也支持整体 npm 包方式安装使用。</li>
+    <li><strong>高度可配置。</strong>通过 props 调整 size、color、duration，可关闭动画；支持受控式、代码手动触发动画，不局限于hover交互。</li>
+    <li><strong>面向AI编码Agent。</strong>提供 MCP Server，Cursor、Claude Code 等 Agent 可以直接检索图标，自动将动画图标组件写入项目代码。</li>
+    <li><strong>MIT开源协议。</strong>个人、商业项目均可免费使用；图标字形来源为 Lucide 与 Huge Icons，需要留意第三方声明文件。</li>
+  </ul>
+
+  <h3>内容介绍</h3>
+
+  <p>官网提供完整的预览检索面板，可以搜索图标名称，鼠标悬浮直接预览动画效果，在线调整尺寸、颜色、动画时长，复制对应框架的组件代码或 shadcn 安装命令。</p>
+
+  <p>动效偏向实用的UI微反馈，并非过度花哨装饰，适合工具栏、按钮、点赞收藏、播放器、商品卡片等日常业务组件。既可以整体安装npm包批量导入，也可以只挑选个别图标，单组件拷贝进项目，按需引入减少打包体积。</p>
+
+  <p>STACK：React · Vue · Angular · Web Component · shadcn · MCP · Motion</p>
+
+  <div class="links">
+    <a href="https://animateicons.in" target="_blank" rel="noopener">官网 · animateicons.in</a>
+    <a href="https://github.com/Avijit07x/animateicons" target="_blank" rel="noopener">GitHub · Avijit07x/animateicons</a>
+  </div>`
+  },
+  {
     slug: "web-effects-collector",
     img: "assets/WebEffectsCollector.jpg",
-    stack: "",
+    stack: "HTML · JS",
     title: "Web Effects Collector",
     tag: "前端资源",
     date: "2026-12-18",
@@ -43,7 +78,7 @@ window.COLLECTOR = [
   {
     slug: "hindsight",
     img: "assets/Hindsight.jpg",
-    stack: "dot",
+    stack: "Python · Next.js",
     title: "Hindsight",
     tag: "AI 工具",
     date: "2026-12-17",
@@ -244,36 +279,6 @@ window.COLLECTOR = [
  
   <div class="links">
     <a href="https://www.uidesign.tips" target="_blank" rel="noopener">官网 · uidesign.tips</a>
-  </div>`
-  },
-  {
-    slug: "manga-million",
-    img: "assets/manga.jpg",
-    stack: "Manga",
-    title: "MANGA MILLION",
-    tag: "内容",
-    date: "2026-12-11",
-    minutes: 3,
-    excerpt: "集英社为纪念创立100周年推出的限时项目，无需注册，面向全球免费开放海量官方翻译漫画。",
-    body: `<p>MANGA MILLION 是集英社推出的限时全球漫画阅读项目，计划开放至2027年12月末。平台集结大量自家经典漫画，提供上百种语言的专业译本，不用注册账号就可以直接阅读。该服务主要面向海外读者，日本本土仅可访问少量内容。</p>
-
-  <h3>核心特色</h3>
-
-  <ul>
-    <li><strong>限时免费、免注册。</strong>不需要登录、注册，打开网页即可阅读，项目有明确结束时间，并非永久服务。</li>
-    <li><strong>超百种语言专业翻译。</strong>全部译文由职业译者完成，提供官方品质译本，不少作品是首次对外多语言翻译。</li>
-    <li><strong>体量庞大。</strong>合计约400部作品，总篇幅接近100万页，作品会陆续分批上线更新。</li>
-    <li><strong>多题材覆盖。</strong>少年漫、少女漫、青年漫等多种题材同时收录，不局限单一热门品类。</li>
-  </ul>
-
-  <h3>内容介绍</h3>
-
-  <p>平台收录集英社大量代表性漫画，包含《海贼王》《火影忍者》《间谍过家家》《我推的孩子》《NANA》等全球高人气作品，同时也上架不少相对小众的老作品。作品题材丰富，热血、恋爱、历史、悬疑类型都有。</p>
-  <p>站点提供简体中文版本界面，方便国内读者浏览。注意这是纪念性质的限时活动平台，不等同于日常连载平台，以存量漫画内容为主，不会同步更新最新连载章节。</p>
-
-
-  <div class="links">
-    <a href="https://mangamillion.shueisha.co.jp/zh-CN/manga-list" target="_blank" rel="noopener">官网 · mangamillion.shueisha.co.jp</a>
   </div>`
   },
   {
