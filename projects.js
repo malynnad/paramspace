@@ -122,5 +122,151 @@ window.PROJECTS = [
     links: [
       { text: "下载 Collect v0.1.0（ZIP）", href: "assets/downloads/Collect-v0.1.0.zip", type: "download" }
     ]
+  },
+  {
+    slug: "study-buddy",
+    platform: "desktop",
+    title: "Study-buddy",
+    year: "2026",
+    summary: "可自托管的小学五年级 AI 练习应用：按教材章节出题、屏幕作答、自动批改，并用错题与薄弱知识点驱动巩固练习。",
+    readme: `
+      <h3>功能概览</h3>
+      <ul>
+        <li><strong>AI 按章节出题：</strong>先选学科、学期与单元，再选 10–50 题；题量较大时会自动按 10 题一批并行生成，缩短等待时间。</li>
+        <li><strong>多题型作答与判分：</strong>覆盖选择、填空、计算、应用题，数学还支持方格纸作图题，按对称、平移、面积等几何性质自动判分并给出错因。</li>
+        <li><strong>错题本与学情分析：</strong>答错自动收录，可标记掌握、按学科筛选、一键再练；按知识点正确率生成薄弱点画像，并针对薄弱点继续出巩固题。</li>
+        <li><strong>四科教材覆盖：</strong>面向深圳小学五年级，覆盖数学（北师大版）、语文（统编版）、英语（沪教牛津深圳版）与科学（教科版）。</li>
+        <li><strong>本地数据与费用：</strong>练习记录、错题、设置和 API Key 只保存在本机 <code>data/</code>；每次出题与分析都会显示 tokens 和预估金额。</li>
+      </ul>
+
+      <h3>使用方式</h3>
+      <p>安装 Node.js 22 或更高版本，下载源码后双击 macOS 的 <code>启动.command</code> 或 Windows 的 <code>启动.bat</code>，浏览器会打开本地页面。推荐在设置中配置 DeepSeek 或其他 OpenAI 兼容服务；没有 API Key 时，数学五上与语文五上有内置离线示例题库兜底。</p>
+
+      <h3>技术实现</h3>
+      <ul>
+        <li><strong>零依赖：</strong>无需 <code>npm install</code> 或构建步骤，后端使用 Node 内置 HTTP 服务与 <code>node:sqlite</code>，前端为原生 JavaScript。</li>
+        <li><strong>跨平台：</strong>支持 macOS、Windows 和 Linux；多步生成、答案解析与坏题重试由服务端统一处理。</li>
+      </ul>
+      `,
+    stack: [
+      "JavaScript",
+      "Node.js",
+      "SQLite",
+      "HTML",
+      "CSS",
+      "LLM"
+    ],
+    links: [
+      { text: "GitHub 仓库", href: "https://github.com/malynnad/study-buddy", type: "primary" },
+      { text: "Gitee 镜像", href: "https://gitee.com/dannylam/study-buddy" },
+      { text: "下载源码 ZIP", href: "https://github.com/malynnad/study-buddy/archive/refs/heads/main.zip" }
+    ]
+  },
+  {
+    slug: "wb-usage",
+    platform: "cli",
+    title: "wb-usage",
+    year: "2026",
+    summary: "读取本机 WorkBuddy 会话数据的用量面板：统计 token、上下文占用、耗时分解与 credit，全程不联网、不上传。",
+    readme: `
+      <h3>功能概览</h3>
+      <ul>
+        <li><strong>用量与上下文：</strong>查看最近 7 / 30 天的 token、credit 趋势、当前会话上下文占用，以及上下文增长曲线中的压缩记录。</li>
+        <li><strong>耗时与模型分析：</strong>把每轮耗时拆成模型、工具与其他部分；按模型统计消耗和单 M token 成本，并按 token 排序近期会话。</li>
+        <li><strong>三种使用形态：</strong>命令行报告（<code>summary</code> / <code>live</code> / <code>watch</code>）、自包含单文件 HTML 快照，或安装为 WorkBuddy 左侧栏常驻面板。</li>
+        <li><strong>本地与隐私：</strong>Python 标准库实现，无第三方依赖、不发起网络请求，不修改会话文件；解析结果按文件变化缓存在本机。</li>
+      </ul>
+
+      <h3>安装与使用</h3>
+      <p>克隆仓库后执行 <code>bash install.sh</code> 可安装为 WorkBuddy Skill，然后在对话中说「看下用量统计」；也可以直接运行 <code>python3 scripts/usage.py summary --days 7</code>。分享导出的 HTML 前可加 <code>--redact</code> 隐去本地路径、会话标题与提问原文。</p>
+
+      <h3>兼容性</h3>
+      <p>当前版本 1.4.0，仅在 macOS 14 + WorkBuddy 2.176.0 / 5.13.1 实测；Linux 理论上兼容，Windows 尚未实测。工具解析的是 WorkBuddy 内部文件格式，应用改版后字段可能变化。</p>
+      `,
+    stack: [
+      "Python",
+      "SQLite",
+      "CLI",
+      "HTML"
+    ],
+    links: [
+      { text: "GitHub 仓库", href: "https://github.com/malynnad/wb-usage", type: "primary" },
+      { text: "Gitee 镜像", href: "https://gitee.com/dannylam/wb-usage" },
+      { text: "GitCode 镜像", href: "https://gitcode.com/DannyLam/wb-usage" },
+      { text: "下载源码 ZIP", href: "https://github.com/malynnad/wb-usage/archive/refs/heads/main.zip" }
+    ]
+  },
+  {
+    slug: "listener",
+    platform: "android",
+    title: "Listener",
+    year: "2026",
+    summary: "把本地音乐、B 站音源和网络电台整合在一起的 Android 播放器，支持下载编辑、媒体库与封面歌词补全。",
+    readme: `
+      <h3>功能概览</h3>
+      <ul>
+        <li><strong>一体化媒体库：</strong>按歌曲、专辑、艺人、播放列表组织内容，可新建歌单并将本地与 B 站曲目混排；底部播放栏切换页面不中断播放。</li>
+        <li><strong>下载与编辑：</strong>扫描本机音乐或搜索 B 站下载歌曲，完成后可在编辑页补全歌名、专辑、年份、封面和歌词，并通过 iTunes / LRCLIB 自动补全。</li>
+        <li><strong>网络电台：</strong>按热门榜、关键词或国家筛选电台，并收藏常听频道。</li>
+        <li><strong>格式覆盖：</strong>支持 MP3、FLAC、M4A、AAC、WAV、OGG、OPUS、WMA、APE、ALAC、AIFF；标签尽量写回文件，失败时会明确提示。</li>
+      </ul>
+
+      <h3>安装与版本</h3>
+      <p>面向 Android 7.0+，仅提供 arm64 安装包，约 28 MB。当前版本 v0.2.10，APK 发布在 Gitee Releases 与 GitCode Releases；GitHub 仅托管源码。</p>
+
+      <h3>技术与边界</h3>
+      <ul>
+        <li><strong>技术栈：</strong>Flutter + mpv，曲库、歌单、队列与 B 站登录态均保存在本机。</li>
+        <li><strong>使用边界：</strong>B 站部分使用非官方 Web 接口，面向个人学习与本地收听；项目采用 MIT 许可。</li>
+      </ul>
+      `,
+    stack: [
+      "Flutter",
+      "Dart",
+      "Android",
+      "mpv"
+    ],
+    links: [
+      { text: "下载 Android APK", href: "https://gitee.com/dannylam/listener/releases", type: "primary" },
+      { text: "GitCode Releases", href: "https://gitcode.com/DannyLam/Listener/releases" },
+      { text: "GitHub 源码", href: "https://github.com/malynnad/Listener" }
+    ]
+  },
+  {
+    slug: "ragchat",
+    platform: "android",
+    title: "RAGchat",
+    year: "2026",
+    summary: "本地优先的 Android 记忆陪聊 App：基于 Flutter + nobodywho 在手机上运行 GGUF 模型，聊天、记忆与人设均保存在本机。",
+    readme: `
+      <h3>功能概览</h3>
+      <ul>
+        <li><strong>端上推理：</strong>通过 nobodywho（llama.cpp 的 Flutter 绑定）在手机 CPU 上运行 GGUF 模型，默认 Qwen3.5-4B Q4_K_M，离线使用不消耗云端 token。</li>
+        <li><strong>长期记忆：</strong>从对话中提取事实、偏好、事件与关系，带重要度并支持编辑、停用和删除；安装嵌入模型后可按相关性检索记忆。</li>
+        <li><strong>会话与人设：</strong>重启后恢复最近会话，新对话会整理上一段内容；本地和云端各有独立人设槽位，切换后端不会互相覆盖。</li>
+        <li><strong>可选云端：</strong>支持 DeepSeek 或任意 OpenAI 兼容 API，Key 存放在系统 Keychain / Keystore；云端回复会显示本轮 tokens 与累计费用估算。</li>
+        <li><strong>备份与朗读：</strong>可导出 <code>.ragchat.zip</code> 备份会话、记忆和设置（不含 Key 与模型），并支持系统 TTS 离线朗读。</li>
+      </ul>
+
+      <h3>下载与模型</h3>
+      <p>当前版本 v1.4.1，面向 Android arm64，安装包约 45 MB。模型不打进 APK：首次打开可从 ModelScope 下载 Qwen3.5 2B / 4B / 9B，或导入手机里的 GGUF 文件；嵌入模型为可选项。</p>
+
+      <h3>隐私与边界</h3>
+      <p>本地模式下推理、记忆与会话全部留在本机；云端模式会把当轮对话、人设与记忆发送给服务商。项目目前只在 Android 实机验证，iOS 和桌面端没有构建目标。</p>
+      `,
+    stack: [
+      "Flutter",
+      "Dart",
+      "Android",
+      "llama.cpp",
+      "GGUF",
+      "SQLite"
+    ],
+    links: [
+      { text: "下载 RAGchat v1.4.1（APK）", href: "https://gitee.com/dannylam/ragchat/releases/download/v1.4.1/RAGchat-1.4.1-arm64.apk", type: "primary" },
+      { text: "GitCode APK", href: "https://gitcode.com/DannyLam/ragchat/releases/download/v1.4.1/RAGchat-1.4.1-arm64.apk" },
+      { text: "GitHub 源码", href: "https://github.com/malynnad/ragchat" },
+      { text: "Gitee 仓库", href: "https://gitee.com/dannylam/ragchat" }
+    ]
   }
 ];

@@ -1813,6 +1813,20 @@ img { display: block; max-width: 100%; }
 
 .proj-card .proj-stack { margin: 15px 0 0; }
 
+.proj-card .proj-kind {
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.proj-card .proj-year { margin-left: 0; }
+
 .proj-actions {
   display: flex;
   flex-wrap: wrap;

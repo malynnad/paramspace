@@ -19,56 +19,12 @@
 
   var toastTimer = 0;
 
-  function groupOf(p) {
-    return String((p && p.platform) || "").trim().toLowerCase();
-  }
-
   function groupLabel(platform) {
     var key = String(platform || "").trim().toLowerCase();
     for (var i = 0; i < KNOWN_GROUPS.length; i++) {
       if (KNOWN_GROUPS[i].key === key) return KNOWN_GROUPS[i].label;
     }
     return key || "其他";
-  }
-
-  function buildGroups(list) {
-    var seen = {};
-    list.forEach(function (p) {
-      var key = groupOf(p) || "other";
-      seen[key] = (seen[key] || 0) + 1;
-    });
-
-    var out = [];
-    var used = {};
-
-    KNOWN_GROUPS.forEach(function (g) {
-      if (!seen[g.key] || used[g.key]) return;
-      used[g.key] = true;
-      var existing = out.filter(function (o) { return o.label === g.label; })[0];
-      if (existing) {
-        existing.keys.push(g.key);
-        existing.count += seen[g.key];
-        return;
-      }
-      out.push({
-        label: g.label,
-        note: g.note,
-        keys: [g.key],
-        count: seen[g.key]
-      });
-    });
-
-    Object.keys(seen).forEach(function (key) {
-      if (used[key]) return;
-      out.push({
-        label: key === "other" ? "其他" : key,
-        note: "",
-        keys: [key],
-        count: seen[key]
-      });
-    });
-
-    return out;
   }
 
   function isExternal(href) {
@@ -202,6 +158,7 @@
         '<header class="proj-head">' +
           '<span class="proj-num">' + PS.pad(index) + "</span>" +
           '<h2 class="proj-title"><a href="' + PS.esc(href) + '">' + PS.esc(p.title) + "</a></h2>" +
+          '<span class="proj-kind">' + PS.esc(groupLabel(p.platform)) + "</span>" +
           (p.year ? '<span class="proj-year">' + PS.esc(p.year) + "</span>" : "") +
         "</header>" +
         (p.summary ? '<p class="proj-what">' + PS.esc(p.summary) + "</p>" : "") +
@@ -249,7 +206,11 @@
   }
 
   function renderProjectList(root) {
-    var list = PS.projects || [];
+    var list = (PS.projects || []).slice().sort(function (a, b) {
+      var left = String(a.title || a.slug || "");
+      var right = String(b.title || b.slug || "");
+      return left.localeCompare(right, "en", { sensitivity: "base" });
+    });
     root = root == null ? (document.body.getAttribute("data-root") || "") : root;
 
     if (!list.length) {
@@ -262,26 +223,8 @@
       return;
     }
 
-    var indexBySlug = {};
-    list.forEach(function (p, i) { indexBySlug[p.slug] = i + 1; });
-
-    var groups = buildGroups(list).map(function (g) {
-      var items = list.filter(function (p) {
-        return g.keys.indexOf(groupOf(p) || "other") !== -1;
-      });
-      if (!items.length) return "";
-
-      return (
-        '<section class="proj-group">' +
-          '<div class="proj-group-head">' +
-            "<h2>" + PS.esc(g.label) + "</h2>" +
-            (g.note ? "<span>" + PS.esc(g.note) + "</span>" : "") +
-          "</div>" +
-          items.map(function (p) {
-            return projectCard(p, indexBySlug[p.slug] || 1, root);
-          }).join("") +
-        "</section>"
-      );
+    var cards = list.map(function (p, i) {
+      return projectCard(p, i + 1, root);
     }).join("");
 
     PS.app.innerHTML =
@@ -291,7 +234,7 @@
         '<p class="post-lead">' +
           "Do it yourself, or it won’t be done your way. No one knows your needs better than you." +
         "</p>" +
-        groups +
+        '<div class="proj-alpha-list">' + cards + "</div>" +
       "</section>";
 
     updateDocumentMeta(
