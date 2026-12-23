@@ -117,6 +117,7 @@
             <input id="f-platform" type="text" spellcheck="false" placeholder="android / desktop / web" list="platformHints" />
             <datalist id="platformHints">
               <option value="android"></option>
+              <option value="browser"></option>
               <option value="desktop"></option>
               <option value="web"></option>
             </datalist>
@@ -126,7 +127,7 @@
             <input id="f-year" type="text" placeholder="2026" />
           </label>
           <label class="field">
-            <span>技术栈（逗号分隔）</span>
+            <span>项目标签 / 技术栈（逗号分隔）</span>
             <input id="f-stacklist" type="text" placeholder="Python, FastAPI, SQLite" />
           </label>
         </div>
@@ -151,8 +152,13 @@
         </div>
 
         <div class="field only-projects">
-          <span>链接 links（每行一个：文字 | 地址）</span>
-          <textarea id="f-links" rows="2" spellcheck="false" placeholder="GitHub · 仓库名 | https://github.com/..."></textarea>
+          <span>链接按钮 links（每行：文字 | 地址 | 类型）</span>
+          <textarea id="f-links" rows="4" spellcheck="false" placeholder="下载 ZIP | assets/downloads/Collect-v0.1.0.zip | download&#10;GitHub | https://github.com/..."></textarea>
+          <p class="field-hint">类型可填 <code>primary</code> 或 <code>download</code>，省略则是普通链接。站内文件写相对站点根目录的路径，例如 <code>assets/downloads/Collect-v0.1.0.zip</code>。</p>
+        </div>
+
+        <div class="field field-note only-projects">
+          <p class="field-hint">保存 <code>projects.js</code> 后，总览页和详情页的摘要、标签与按钮会同步更新。新增项目、修改 <code>slug</code>，或需要刷新标题与摘要的静态分享信息时，在项目根目录运行 <code>node tools/sync-project-pages.js</code>。</p>
         </div>
 
         <div class="field only-collector only-blog">

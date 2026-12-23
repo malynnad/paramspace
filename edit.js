@@ -35,7 +35,7 @@
     projects: {
       file: "projects.js",
       global: "PROJECTS",
-      header: "/* 自有项目数据：供 js/projects.js 渲染\n   platform: 自由填写（android / desktop / web / cli …），按值自动分组\n   stack:    技术栈标签数组\n   links:    [{ text, href }] */",
+      header: "/* 自有项目数据：供 js/projects.js 渲染\n   platform: 自由填写（android / desktop / web / browser / cli …），按值自动分组\n   stack:    项目标签 / 技术栈数组，总览页和详情页共用\n   links:    [{ text, href, type?: \"primary\" | \"download\" }] */",
       key: "slug",
       titleOf: function (p) { return p.title || "(未命名)"; },
       metaOf: function (p) { return (p.slug || "—") + " · " + (p.platform || "未分类"); },
@@ -194,7 +194,12 @@
       if (links.length) {
         out.push("    links: [");
         links.forEach(function (l, j) {
-          out.push("      { text: " + str(l.text) + ", href: " + str(l.href) + " }" + (j < links.length - 1 ? "," : ""));
+          var type = String(l.type || "").trim().toLowerCase();
+          out.push(
+            "      { text: " + str(l.text) + ", href: " + str(l.href) +
+            (type ? ", type: " + str(type) : "") + " }" +
+            (j < links.length - 1 ? "," : "")
+          );
         });
         out.push("    ]");
       } else {
@@ -347,7 +352,9 @@
       $("f-stacklist").value = Array.isArray(p.stack) ? p.stack.join(", ") : "";
       $("f-readme").value = p.readme || "";
       $("f-links").value = Array.isArray(p.links)
-        ? p.links.map(function (l) { return l.text + " | " + l.href; }).join("\n")
+        ? p.links.map(function (l) {
+            return l.text + " | " + l.href + (l.type ? " | " + l.type : "");
+          }).join("\n")
         : "";
       $("excerptLabel").textContent = "摘要 summary";
     }
@@ -393,10 +400,13 @@
         .filter(Boolean)
         .map(function (line) {
           var parts = line.split("|");
-          return {
+          var link = {
             text: (parts[0] || "").trim(),
             href: (parts[1] || "").trim()
           };
+          var type = (parts[2] || "").trim().toLowerCase();
+          if (type === "primary" || type === "download") link.type = type;
+          return link;
         })
         .filter(function (l) { return l.text || l.href; });
     }
@@ -454,8 +464,19 @@
     }).join("");
 
     var links = (p.links || []).map(function (l) {
-      return '<a href="' + esc2(l.href) + '" target="_blank" rel="noopener">' + esc2(l.text) + "</a>";
+      var type = String(l.type || "").toLowerCase();
+      var primary = type === "primary" || type === "download";
+      var attrs = type === "download"
+        ? " download"
+        : (/^(?:https?:)?\/\//i.test(l.href || "") ? ' target="_blank" rel="noopener"' : "");
+      return (
+        '<a class="pv-action' + (primary ? " is-primary" : "") + '" href="' + esc2(l.href) + '"' + attrs + ">" +
+          esc2(l.text || "打开链接") +
+          '<span aria-hidden="true">' + (type === "download" ? "↓" : (/^(?:https?:)?\/\//i.test(l.href || "") ? "↗" : "→")) + "</span>" +
+        "</a>"
+      );
     }).join("");
+    var actions = links + '<span class="pv-action is-share">分享链接<span aria-hidden="true">⧉</span></span>';
 
     nodes.preview.innerHTML =
       '<div class="pv-meta">' +
@@ -464,9 +485,10 @@
       "</div>" +
       '<h2 class="pv-title">' + esc2(p.title || "(未命名)") + "</h2>" +
       '<p class="pv-lead">' + esc2(p.summary || "") + "</p>" +
-      (p.readme ? '<div class="pv-readme prose">' + p.readme + "</div>" : "") +
+      (p.slug ? '<p class="pv-share-url">分享地址：/projects/' + esc2(p.slug) + "/</p>" : "") +
       (stack ? '<ul class="proj-stack">' + stack + "</ul>" : "") +
-      (links ? '<div class="links">' + links + "</div>" : "");
+      '<div class="pv-actions">' + actions + "</div>" +
+      (p.readme ? '<div class="pv-readme prose">' + p.readme + "</div>" : "");
   }
 
   /* ---------------- 选择 / 增删 ---------------- */

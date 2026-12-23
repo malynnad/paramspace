@@ -13,7 +13,9 @@
   PS.route("collector/", "collector", function (slug) { PS.renderCollectorPost(slug); });
   PS.route("blog/", "blog", function (slug) { PS.renderBlogPost(slug); });
   PS.route("collector", "collector", function () { PS.renderHome(); });
-  PS.route("projects", "projects", function () { PS.renderProjects(); });
+  PS.route("projects", "projects", function () {
+    location.replace("./projects/index.html");
+  });
   PS.route("blog", "blog", function () { PS.renderBlog(); });
   PS.route("about", "about", function () { PS.renderAbout(); });
   PS.route("cli", "", function () { PS.renderCli(); });

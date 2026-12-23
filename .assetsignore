@@ -12,6 +12,7 @@
 edit.html
 edit.css
 edit.js
+tools/
 
 # 本地临时产物
 .screenshots/

@@ -1,8 +1,9 @@
 /* 自有项目数据：供 js/projects.js 渲染
    platform: 自由填写（android / desktop / web / cli …），按值自动分组
    readme:   正文，支持 HTML（h3 / p / ul / li / blockquote / pre / code / a / strong）
-   stack:    技术栈标签数组
-   links:    [{ text, href }] */
+   stack:    项目标签 / 技术栈数组，列表页和详情页共用
+   links:    [{ text, href, type?: "primary" | "download" }]
+             本地文件写站点根目录下的相对路径，例如 assets/downloads/Collect-v0.1.0.zip */
 window.PROJECTS = [
   {
     slug: "dbook",
@@ -28,7 +29,7 @@ window.PROJECTS = [
       </ul>
 
       <h3>Releases</h3>
-      <p>下载页：<a href="https://gitcode.com/DannyLam/dbook/releases" target="_blank" rel="noopener">DBOOK v0.6.2</a></p>
+      <p>当前发布版本：DBOOK v0.6.2。</p>
 
       <h3>许可证</h3>
       <blockquote><p>GPL v3，详见 LICENSE 与 assets/licenses/。上游来源：mikufoxxx/Wenku8_Flutter（保留原始版权声明）。</p></blockquote>
@@ -42,6 +43,7 @@ window.PROJECTS = [
       "Other"
     ],
     links: [
+      { text: "下载 DBOOK v0.6.2", href: "https://gitcode.com/DannyLam/dbook/releases", type: "primary" },
       { text: "GitHub", href: "https://github.com/malynnad/dbook" },
       { text: "AtomGit", href: "https://gitcode.com/DannyLam/dbook" },
       { text: "Gitee", href: "https://gitee.com/dannylam/dbook" }
@@ -63,8 +65,7 @@ window.PROJECTS = [
       </ul>
 
       <h3>下载与安装</h3>
-      <p>下载发布包并解压，打开 <code>chrome://extensions/</code> 或 <code>edge://extensions/</code>，开启「开发人员模式」，点击「加载解压缩的扩展」，选择解压得到的 <code>Collect</code> 文件夹。</p>
-      <div class="links"><a href="./assets/downloads/Collect-v0.1.0.zip" download>下载 Collect v0.1.0（ZIP）</a></div>
+      <p>点击页面顶部的发布包按钮下载并解压，打开 <code>chrome://extensions/</code> 或 <code>edge://extensions/</code>，开启「开发人员模式」，点击「加载解压缩的扩展」，选择解压得到的 <code>Collect</code> 文件夹。</p>
 
       <h3>适配与实现</h3>
       <ul>
@@ -79,6 +80,8 @@ window.PROJECTS = [
       "EPUB 3",
       "IndexedDB"
     ],
-    links: []
+    links: [
+      { text: "下载 Collect v0.1.0（ZIP）", href: "assets/downloads/Collect-v0.1.0.zip", type: "download" }
+    ]
   }
 ];

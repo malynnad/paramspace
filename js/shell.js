@@ -85,7 +85,7 @@
         return;
       }
 
-      if (name === "projects") { location.hash = "#/projects"; return; }
+      if (name === "projects") { location.href = "./projects/index.html"; return; }
       if (name === "blog") { location.hash = "#/blog"; return; }
       if (name === "about") { location.hash = "#/about"; return; }
 

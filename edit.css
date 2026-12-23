@@ -166,6 +166,44 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: #0b0b0c;
 }
 
+.pv-share-url {
+  margin: -6px 0 14px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+.pv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.pv-action {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+
+.pv-action span { margin-left: 7px; color: var(--ink-3); }
+
+.pv-action.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.pv-action.is-primary span { color: var(--bg); }
+.pv-action.is-share { border-style: dashed; color: var(--ink-3); }
+
 /* ---------- 按钮 ---------- */
 .btn {
   display: inline-flex;
@@ -404,6 +442,24 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .field input:disabled,
 .field textarea:disabled { opacity: 0.4; }
+
+.field-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+.field-hint code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(241, 240, 236, 0.06);
+  font-family: var(--mono);
+  font-size: 0.92em;
+  color: var(--ink-2);
+}
+
+.field-note { margin-top: -2px; }
 
 .field textarea.body {
   min-height: 420px;
