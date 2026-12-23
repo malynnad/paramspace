@@ -90,10 +90,10 @@
       '<div class="desk">' +
         '<section class="desk-main">' +
           '<p class="cmdline"><span class="sym">➜</span><span class="path">~/collector</span> paramspace ls --all</p>' +
-          '<div class="masthead-line" id="mastheadField">' +
-            '<h1 class="masthead">PARAM<br><span>SPACE</span></h1>' +
-            '<div class="masthead-field" aria-hidden="true"><div class="id-study is-compact"><div class="id-fields"></div></div></div>' +
-          "</div>" +
+          '<h1 class="masthead">' +
+            '<span class="masthead-inner">PARAM<br><span class="masthead-accent">SPACE</span></span>' +
+            '<span class="masthead-inner masthead-lit" aria-hidden="true">PARAM<br><span class="masthead-accent">SPACE</span></span>' +
+          "</h1>" +
           '<form class="shell" id="shell" autocomplete="off">' +
             '<div class="shell-out" id="shellOut"><p class="dim">ParamSpace shell — 输入 help 查看可用命令</p></div>' +
             '<label class="shell-line"><span class="ps1">➜ ~</span>' +
@@ -136,138 +136,75 @@
       "</div>";
 
     bindDesk();
-    bindMastheadField();
+    bindMastheadGlow();
     PS.mountShell("shell", "shellInput", "shellOut");
     bindGlobe();
   }
 
-  /* 把首页的量化线场缩进 PARAM / SPACE 两个字标背后 */
-  function bindMastheadField() {
-    var host = document.getElementById("mastheadField");
-    if (!host || !PS.IdentityField) return;
+  /* 颗粒字标的鼠标跟随：指针扫过的地方颗粒亮起来，离开后淡回原样 */
+  function bindMastheadGlow() {
+    var el = document.querySelector(".masthead");
+    if (!el) return;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var raf = 0;
+    var target = { x: 50, y: 38 };
+    var cur = { x: 50, y: 38 };
+    var glow = 0;
+    var active = false;
 
-    var fields = host.querySelector(".id-fields");
-    var title = host.querySelector(".masthead");
-    if (!fields || !title) return;
-
-    var stopField = null;
-    var lastKey = "";
-
-    function remountIfChanged() {
-      if (measureKey() === lastKey) return;
-      mountField();
+    function apply(x, y, g) {
+      el.style.setProperty("--mg-x", x.toFixed(2));
+      el.style.setProperty("--mg-y", y.toFixed(2));
+      el.style.setProperty("--mg-glow", g.toFixed(3));
     }
 
-    function measureKey() {
-      var t = glyphBoxes();
-      return Math.round(t.width) + "x" + Math.round(t.capsH) + "x" + Math.round(t.band);
-    }
-
-    function rangeBox(node) {
-      if (!node) return { width: 0, height: 0 };
-      var rg = document.createRange();
-      rg.selectNodeContents(node);
-      return rg.getBoundingClientRect();
-    }
-
-    /* 真实字形框：line-height 和负字距会让 span 的盒子比字形高出一截，
-       直接量 span 会把 SPACE 挤出标题容器，线场整块错位 */
-    function glyphBoxes() {
-      var span = title.querySelector("span");
-      var node = span.firstChild;
-      var width = 0;
-      if (node && node.nodeType === 3) {
-        var range = document.createRange();
-        range.selectNodeContents(node);
-        width = range.getBoundingClientRect().width;
+    function frame() {
+      raf = 0;
+      if (!el.isConnected) return;
+      cur.x += (target.x - cur.x) * 0.12;
+      cur.y += (target.y - cur.y) * 0.12;
+      glow += ((active ? 1 : 0) - glow) * 0.1;
+      apply(cur.x, cur.y, glow);
+      if (
+        Math.abs(target.x - cur.x) > 0.1 ||
+        Math.abs(target.y - cur.y) > 0.1 ||
+        Math.abs((active ? 1 : 0) - glow) > 0.01
+      ) {
+        raf = requestAnimationFrame(frame);
       }
-      var cs = window.getComputedStyle(title);
-      /* 字号 + 负字距 → 两行字标的视觉宽度，CSS 里的 --mh-width 也按这个比例 */
-      var fsNow = parseFloat(cs.fontSize) || 0;
-      var lsNow = parseFloat(cs.letterSpacing) || 0;
-      var ratio = (7 * 0.7222 + 5 * 0.6667 - 10 * (lsNow / (fsNow || 1))) / 7;
-      if (ratio > 0) host.parentNode.style.setProperty("--mh-width", ratio.toFixed(3) + "em");
-      var fs = parseFloat(cs.fontSize) || 0;
-      var lh = parseFloat(cs.lineHeight);
-      if (!(lh > 0)) lh = fs ? fs : 0;
-      var box = host.getBoundingClientRect();
-      width = Math.round(width || box.width);
-      /* 量字形本身：跳开 line-height 和几乎不可见的文字，盒子会和视觉高度对不上 */
-      var capsH = Math.round(rangeBox(span.firstChild).height || span.getBoundingClientRect().height);
-      /* 两行字标之间的基线距离 */
-      var pitch = Math.round(lh || capsH * 0.86);
-      /* 字标行只占 pitch + capsH；shell 输入框上方那块留白也一并让给矩阵 */
-      var shell = host.parentNode.querySelector(".shell");
-      var gap = 0;
-      if (shell) {
-        var sTop = shell.getBoundingClientRect().top;
-        gap = Math.max(0, Math.round(sTop - box.top) - Math.round(pitch + capsH));
+    }
+
+    function kick() {
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+
+    apply(50, 38, 0);
+
+    PS.listen(el, "pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      target.x = Math.min(100, Math.max(0, ((e.clientX - r.left) / Math.max(1, r.width)) * 100));
+      target.y = Math.min(100, Math.max(0, ((e.clientY - r.top) / Math.max(1, r.height)) * 100));
+      active = true;
+      if (calm) {
+        apply(target.x, target.y, 1);
+        return;
       }
-      var totalH = Math.round(pitch + capsH) + gap;
-      /* 采样时用同一个字体族，字宽比例才能和真实字标对上 */
-      var font = [cs.fontStyle, cs.fontWeight, "200px", cs.fontFamily].join(" ");
-      return {
-        width: width,
-        capsH: capsH,
-        pitch: pitch,
-        band: totalH,
-        totalH: totalH,
-        gap: gap,
-        spacing: (parseFloat(cs.letterSpacing) || 0).toFixed(2) + "px",
-        font: font
-      };
-    }
-
-    function mountField() {
-      if (stopField) stopField();
-      stopField = null;
-      /* 重排时清掉上一轮的卡片，避免重叠 */
-      fields.textContent = "";
-
-      var g = glyphBoxes();
-      if (g.width < 40 || g.capsH < 20 || g.band < 40) return;
-
-      /* 矩阵铺满整块：两行字标 + shell 上方留白 */
-      host.style.setProperty("--mh-band", g.band + "px");
-      /* 卡片挂载时就拿到最终尺寸，布局首帧不会按默认宽高比量错 */
-      fields.style.setProperty("--mh-band", g.band + "px");
-
-      stopField = PS.IdentityField.mount(host, [
-        {
-          word: "PARAM SPACE",
-          text: "PARAM SPACE",
-          font: g.font,
-          spacing: g.spacing,
-          seed: 3,
-          mode: "dots",
-          sizing: "fit",
-          slot: 0,
-          fit: { w: g.width, h: g.band },
-          bg: "transparent",
-          ink: "#f1f0ec",
-          detect: "#267dff"
-        }
-      ]);
-      var desk = host.closest(".desk");
-      desk.classList.add("is-field-on");
-      desk.classList.add("is-dots");
-      lastKey = measureKey();
-    }
-
-    mountField();
-
-    /* 字号随视口缩放，量到的字标尺寸变了才需要重挂，否则带子和字形会错位 */
-    var frame = 0;
-    PS.listen(window, "resize", function () {
-      if (frame) return;
-      frame = requestAnimationFrame(function () {
-        frame = 0;
-        remountIfChanged();
-      });
+      kick();
     });
+
+    PS.listen(el, "pointerleave", function () {
+      active = false;
+      target.x = 50;
+      target.y = 38;
+      if (calm) {
+        apply(50, 38, 0);
+        return;
+      }
+      kick();
+    });
+
     PS.onCleanup(function () {
-      if (frame) cancelAnimationFrame(frame);
-      if (stopField) stopField();
+      if (raf) cancelAnimationFrame(raf);
     });
   }
 

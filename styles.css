@@ -225,120 +225,60 @@ img { display: block; max-width: 100%; }
 .cmdline .path { color: var(--ink-2); }
 
 .masthead {
+  position: relative;
   margin: 0;
   font-size: var(--mh-size);
   line-height: var(--mh-line);
   letter-spacing: -0.045em;
   font-weight: 700;
+  color: var(--ink);
+  width: fit-content;
+  /* 颗粒字标：沿用 about 降级点阵的径向渐变遮罩，把字切成均匀圆点；
+     尺寸用 em，跟着字号一起缩放，小屏也不会糊成一片 */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 44%, transparent 52%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 44%, transparent 52%);
+  -webkit-mask-size: 0.06em 0.06em;
+  mask-size: 0.06em 0.06em;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
 }
 
-.masthead span {
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(241, 240, 236, 0.62);
+.masthead-inner {
+  display: block;
 }
 
-@supports not (-webkit-text-stroke: 1px currentColor) {
-  .masthead span { color: var(--ink-2); }
-}
+.masthead .masthead-inner:not(.masthead-lit) { opacity: 0.62; }
 
-/* 字标背后的量化线场：宽度与单词对齐，上下各留一点呼吸 */
-.masthead-line {
-  position: relative;
-  /* 这里按比例算宽，不再量字号：CSS 宽度先于 JS 生效，指针命中区域不会错位 */
-  width: var(--mh-width);
-  margin-bottom: 1vh;
-  isolation: isolate;
-}
+.masthead-accent { color: var(--accent); }
 
-.masthead-line .masthead {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 1;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-/* 字标本身不画：只留背后由单元格组成的 PARAM / SPACE，
-   文字仍保留在 DOM 里，供读屏和量尺寸使用 */
-.desk.is-dots .masthead-line .masthead {
-  visibility: hidden;
-}
-
-.masthead-field {
+/* 指针光斑：叠一层更亮的字形，用径向渐变遮罩只露出指针附近的一圈，
+   其余保持原样；和 about 降级版一样，指针离开就淡回去 */
+.masthead-lit {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.8s ease 0.15s;
+  color: #fff;
+  -webkit-mask-image: radial-gradient(
+    circle at calc(var(--mg-x, 50) * 1%) calc(var(--mg-y, 38) * 1%),
+    rgba(0, 0, 0, calc(var(--mg-glow, 0) * 0.95)) 0,
+    rgba(0, 0, 0, calc(var(--mg-glow, 0) * 0.85)) 16%,
+    rgba(0, 0, 0, calc(var(--mg-glow, 0) * 0.32)) 34%,
+    rgba(0, 0, 0, 0) 50%
+  );
+  mask-image: radial-gradient(
+    circle at calc(var(--mg-x, 50) * 1%) calc(var(--mg-y, 38) * 1%),
+    rgba(0, 0, 0, calc(var(--mg-glow, 0) * 0.95)) 0,
+    rgba(0, 0, 0, calc(var(--mg-glow, 0) * 0.85)) 16%,
+    rgba(0, 0, 0, calc(var(--mg-glow, 0) * 0.32)) 34%,
+    rgba(0, 0, 0, 0) 50%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
-.desk.is-field-on .masthead-field { opacity: 1; }
-
-/* 紧凑模式：不占布局高度，只负责叠在字标上 */
-.id-study.is-compact {
-  position: absolute;
-  inset: 0;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  pointer-events: none;
-}
-
-/* 线场容器只覆盖两行字形，上下留白由 JS 给的 inset 决定 */
-.id-study.is-compact .id-fields {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: var(--mh-inset, 0px);
-  height: var(--mh-band, 100%);
-}
-
-.desk.is-dots .masthead-field {
-  overflow: visible;
-}
-
-.desk.is-dots .masthead-line {
-  z-index: 2;
-}
-
-.desk.is-dots .shell {
-  position: relative;
-  z-index: 1;
-}
-
-.id-study.is-compact .id-cardwrap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: var(--id-top, 0%);
-  height: 0;
-  margin: 0;
-  pointer-events: auto;
-}
-
-.id-study.is-compact .id-card {
-  height: 100%;
-}
-
-.id-study.is-compact .id-cardwrap.is-slot {
-  top: var(--id-top, 0px);
-  height: var(--mh-band, 0px);
-}
-
-.id-study.is-compact .id-plot,
-.id-study.is-compact .id-cardwrap .id-plot,
-.id-study.is-compact .id-cardwrap.is-slot .id-plot {
-  aspect-ratio: auto;
-  height: 100%;
-}
-
-.id-study.is-compact .id-card { touch-action: auto; }
-.id-study.is-compact .id-card:focus-visible { outline: none; }
-
-/* --slot：0 = PARAM（大写字高），1 = SPACE（大写 + 下缘） */
+.masthead-lit .masthead-accent { color: #e8ffab; }
 
 /* ---------- about：点阵人像 ---------- */
 .info-wrap {
@@ -543,10 +483,6 @@ img { display: block; max-width: 100%; }
   .info-wrap { grid-template-columns: minmax(0, 1fr); }
   .dotportrait { position: relative; top: 0; order: -1; min-height: 0; }
   .dotportrait-frame { max-width: 520px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .masthead-field { transition: none; opacity: 1; }
 }
 
 /* 表格 */
@@ -846,12 +782,12 @@ img { display: block; max-width: 100%; }
 
 @keyframes matrix-fall {
   0% { transform: translateY(-50px) rotateX(90deg); opacity: 0; }
-  20%, 80% { transform: translateY(0) rotateX(0deg); opacity: 0.8; }
+  20%, 80% { transform: translateY(0) rotateX(0deg); opacity: 0.62; }
   100% { transform: translateY(50px) rotateX(-90deg); opacity: 0; }
 }
 
 @keyframes matrix-flicker {
-  0%, 19%, 21%, 100% { opacity: 0.8; }
+  0%, 19%, 21%, 100% { opacity: 0.62; }
   20% { opacity: 0.2; }
 }
 
