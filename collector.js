@@ -135,7 +135,7 @@ window.COLLECTOR = [
   },
   {
     slug: "hindsight",
-    img: "assets/collector/Hindsight.jpg",
+    img: "assets/collector/Hindsight.png",
     stack: "Python · Next.js",
     title: "Hindsight",
     tag: "AI 工具",
