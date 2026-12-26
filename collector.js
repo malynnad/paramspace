@@ -1,6 +1,64 @@
 /* 收藏栏目数据：值得看的工具与开源项目，供 js/collector.js 渲染 */
 window.COLLECTOR = [
   {
+    slug: "idroid",
+    img: "assets/idroid.jpg",
+    stack: "C++ · Android · iOS",
+    title: "iDroid",
+    tag: "系统工具",
+    date: "2026-12-26",
+    minutes: 6,
+    excerpt: "不刷机、不 root，也不靠模拟器，iDroid 直接把未修改的 iOS 跑在 Android 手机的普通 App 里，开机不到一分钟，最高 120 FPS。",
+    body: `<p>想在 Android 手机上体验 iOS，过去要么买一台 iPhone，要么靠模拟器和一堆折腾。iDroid 是 weishu（KernelSU、两仪 Twoyi 作者）开源的实验性项目，把未修改的 iOS 系统直接跑在 Android 手机的普通 App 里：不用解锁、不用刷机、不用 root，点开图标就像打开一个普通应用，不到一分钟进入 iOS 主屏幕，Android 这边原封不动。</p>
+
+  <p>它的核心思路不是模拟 CPU，而是替换内核。Android 手机和 iPhone 用的是同一类 arm64 处理器，所以 iDroid 让 iOS 的代码在自己的处理器上原生运行，只用一个叫 <code>ikernel</code> 的小程序接管 Apple 的 XNU 内核职责。基于同一个内核，它还能运行 iPadOS、macOS、watchOS、tvOS 和 HomeView。</p>
+
+  <h3>核心特色</h3>
+
+  <ul>
+    <li><strong>普通 App 安装，无需刷机 root。</strong>不覆盖系统、不清数据，iOS 运行在应用自己的沙盒里；切到别的应用时 iOS 会在后台继续运行，强行停止或卸载 App 即可关机。</li>
+    <li><strong>原生速度，最高 120 FPS。</strong>没有指令翻译，iOS 代码直接跑在手机 CPU 上；Metal 转成 Vulkan 交给手机 GPU 渲染，帧直接送进 Android 合成器。实测 120Hz 屏幕滑动“设置”可达 115–120 帧。</li>
+    <li><strong>一个 App，六个系统。</strong>包括 iOS 27.2.1（默认，最完整）、iPadOS 27.2.1、macOS 27.2.1、watchOS 27.2、tvOS 27.3 和 HomeView 27.3。各系统独立安装、各有应用与数据，一次运行一个；除 iOS 外目前均为实验性。</li>
+    <li><strong>真实硬件与交互。</strong>屏幕、触控、边缘手势、音量键、扬声器、摄像头、定位和运动传感器都能用，还能接 Android 的键盘、鼠标和游戏手柄。</li>
+    <li><strong>可安装未加密 IPA。</strong>通过分享文件或“安装到 iOS”把未加密的 <code>.ipa</code> 装到主屏幕；App Store 下载的加密应用无法运行。</li>
+    <li><strong>GPL-3.0 开源，不含 Apple 软件。</strong>源码公开，应用本身不携带 Apple 软件，设置时直接从 Apple 服务器下载所需固件并校验。</li>
+  </ul>
+
+  <h3>原理简介</h3>
+
+  <p>在 iPhone 上，应用和 SpringBoard 之下是 iOS 框架与守护进程，再往下是 Apple 的 XNU 内核。iDroid 保留了上层未修改的 iOS，只把 XNU 换成运行在 Android 应用沙盒里的 <code>ikernel</code>。iOS 发出的系统调用被 seccomp 截住，交给 ikernel 应答 BSD 调用、Mach 消息与端口、kqueue、线程工作队列、IOKit 等请求；每个 iOS 进程都是一个独立的 Linux 进程，共享的内核状态放在同一块共享内存里。</p>
+
+  <p>图形层则由 <code>reims-vgpu</code> 和 <code>metal2vulkan</code> 把 Metal 翻译成 Vulkan，交给手机 GPU 绘制。硬件也不是模拟出来的，而是“描述”给 iOS 看的：屏幕、触控、按键、扬声器和传感器在 iOS 看来就是它自己的设备。</p>
+
+  <blockquote><p>它不是模拟器，也不是虚拟机，只是把 iOS 脚下的内核换掉了。</p></blockquote>
+
+  <h3>设备要求</h3>
+
+  <ul>
+    <li><strong>处理器：</strong>arm64 并支持 LSE 原子指令，Pixel 6 这一代就能跑，不要求 PAuth、RCpc、JSCVT。</li>
+    <li><strong>内存：</strong>6 GB 起步，推荐 8 GB；4 GB 仅提供实验性支持，建议在设备支持时开启内存扩展。</li>
+    <li><strong>可用存储：</strong>iOS 需要 50 GB（使用自己的 IPSW 文件约 39 GB）；其他系统为 24 到 65 GB。</li>
+    <li><strong>系统与 GPU：</strong>Android 11 及以上，GPU 需受支持（大多数 Adreno，以及测试过的 Mali、PowerVR 型号）；不支持的设备可自行选择 CPU 渲染，但会很慢。</li>
+    <li><strong>固件：</strong>默认 iPhone 14 的 iOS 27.2.1（约 11 GB），设置时从 Apple 下载，也可以使用手机上的 IPSW 文件（tvOS 用完整 OTA 更新包）。</li>
+  </ul>
+
+  <h3>使用方法</h3>
+
+  <ol>
+    <li>从官网或 GitHub Releases 下载适配的 APK，像普通应用一样安装到 Android 手机。</li>
+    <li>打开 iDroid，按引导检查处理器、内核、内存、存储和 GPU，放开子进程数量与后台运行限制。</li>
+    <li>选择要安装的系统，等待手机从 Apple 服务器下载并校验固件，解包准备大约两分钟。</li>
+    <li>首次启动会久一些，之后每次进入主屏幕不到一分钟；在“设置 → Device”里可以切换系统或追加安装其他系统。</li>
+  </ol>
+
+  <p>需要留意的是，项目目前仍在开发中（页面标注 0.12.0 版），会有粗糙的地方和暂时不能用的功能，版本迭代也很快。iOS 之外的系统目前还是实验性质，部分系统服务和 App 尚不能运行；上手前建议先看设备兼容列表和 Known Issues，重要数据做好备份。</p>
+
+  <div class="links">
+    <a href="https://idroid.run/zh/" target="_blank" rel="noopener">官网 · idroid.run</a>
+    <a href="https://github.com/tiann/iDroid" target="_blank" rel="noopener">GitHub · tiann/iDroid</a>
+  </div>`
+  },
+  {
     slug: "animateicons",
     img: "assets/animateicons.png",
     stack: "TypeScript · Motion",
