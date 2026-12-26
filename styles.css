@@ -539,6 +539,7 @@ img { display: block; max-width: 100%; }
 }
 
 .row .num { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.row .stack { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row .date { font-variant-numeric: tabular-nums; }
 .row .go { transition-delay: 60ms; }
 
@@ -849,7 +850,7 @@ img { display: block; max-width: 100%; }
 .tile img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -923,7 +924,7 @@ img { display: block; max-width: 100%; }
 .work-shot img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1245,7 +1246,7 @@ img { display: block; max-width: 100%; }
 
 .post-shot img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
 }
@@ -1985,7 +1986,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 1080px) {
   .desk { grid-template-columns: minmax(0, 1fr); }
   .preview { position: relative; top: 0; order: -1; }
-  .shot { aspect-ratio: 16 / 8; }
   .tbl-head, .row { grid-template-columns: 36px minmax(0, 1.4fr) 0.9fr 0.9fr 24px; }
   .tbl-head span:nth-child(4), .row span:nth-child(4) { display: none; }
 }

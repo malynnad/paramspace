@@ -3,7 +3,7 @@ window.COLLECTOR = [
   {
     slug: "idroid",
     img: "assets/collector/idroid.jpg",
-    stack: "C++ · Android · iOS",
+    stack: "C++",
     title: "iDroid",
     tag: "系统工具",
     date: "2026-12-26",
@@ -61,7 +61,7 @@ window.COLLECTOR = [
   {
     slug: "animateicons",
     img: "assets/collector/animateicons.png",
-    stack: "TypeScript · Motion",
+    stack: "TS · Motion",
     title: "animateicons",
     tag: "图标资源",
     date: "2026-12-24",
@@ -183,7 +183,7 @@ window.COLLECTOR = [
   {
     slug: "MicroKitUI",
     img: "assets/collector/microkitui.jpg",
-    stack: "TypeScript·CSS",
+    stack: "TS · CSS",
     title: "MicroKit UI",
     tag: "设计资源",
     date: "2026-12-15",
@@ -417,7 +417,7 @@ magpie claude group/opus</code></pre>
   {
     slug: "pagekin",
     img: "assets/collector/pagekin.jpg",
-    stack: "TypeScript",
+    stack: "TS",
     title: "Pagekin",
     tag: "AI 工具",
     date: "2026-12-10",
