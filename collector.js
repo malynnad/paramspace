@@ -2,7 +2,7 @@
 window.COLLECTOR = [
   {
     slug: "idroid",
-    img: "assets/idroid.jpg",
+    img: "assets/collector/idroid.jpg",
     stack: "C++ · Android · iOS",
     title: "iDroid",
     tag: "系统工具",
@@ -60,7 +60,7 @@ window.COLLECTOR = [
   },
   {
     slug: "animateicons",
-    img: "assets/animateicons.png",
+    img: "assets/collector/animateicons.png",
     stack: "TypeScript · Motion",
     title: "animateicons",
     tag: "图标资源",
@@ -95,7 +95,7 @@ window.COLLECTOR = [
   },
   {
     slug: "web-effects-collector",
-    img: "assets/WebEffectsCollector.jpg",
+    img: "assets/collector/WebEffectsCollector.jpg",
     stack: "HTML · JS",
     title: "Web Effects Collector",
     tag: "前端资源",
@@ -135,7 +135,7 @@ window.COLLECTOR = [
   },
   {
     slug: "hindsight",
-    img: "assets/Hindsight.jpg",
+    img: "assets/collector/Hindsight.jpg",
     stack: "Python · Next.js",
     title: "Hindsight",
     tag: "AI 工具",
@@ -182,7 +182,7 @@ window.COLLECTOR = [
   },
   {
     slug: "MicroKitUI",
-    img: "assets/microkitui.jpg",
+    img: "assets/collector/microkitui.jpg",
     stack: "TypeScript·CSS",
     title: "MicroKit UI",
     tag: "设计资源",
@@ -218,7 +218,7 @@ window.COLLECTOR = [
   },
   {
     slug: "uiverse",
-    img: "assets/uiverse.jpg",
+    img: "assets/collector/uiverse.jpg",
     stack: "HTML · CSS",
     title: "Uiverse",
     tag: "设计资源",
@@ -258,7 +258,7 @@ window.COLLECTOR = [
   },
   {
     slug: "artcraft",
-    img: "assets/artcraft.jpg",
+    img: "assets/collector/artcraft.jpg",
     stack: "Rust",
     title: "ArtCraft",
     tag: "开发工具",
@@ -301,7 +301,7 @@ window.COLLECTOR = [
   },
   {
     slug: "uidesign-tips",
-    img: "assets/uidesign.jpg",
+    img: "assets/collector/uidesign.jpg",
     stack: "Web",
     title: "UI Design Tips",
     tag: "设计资源",
@@ -341,7 +341,7 @@ window.COLLECTOR = [
   },
   {
     slug: "html2web",
-    img: "assets/html2web.jpg",
+    img: "assets/collector/html2web.jpg",
     stack: "Vue",
     title: "HTML2WEB",
     tag: "开发工具",
@@ -369,7 +369,7 @@ window.COLLECTOR = [
   },
   {
     slug: "magpie",
-    img: "assets/magpie.jpg",
+    img: "assets/collector/magpie.jpg",
     stack: "Go",
     title: "magpie",
     tag: "AI 工具",
@@ -416,7 +416,7 @@ magpie claude group/opus</code></pre>
   },
   {
     slug: "pagekin",
-    img: "assets/pagekin.jpg",
+    img: "assets/collector/pagekin.jpg",
     stack: "TypeScript",
     title: "Pagekin",
     tag: "AI 工具",
@@ -454,7 +454,7 @@ magpie claude group/opus</code></pre>
   },
   {
     slug: "homedroid",
-    img: "assets/homedroid.jpg",
+    img: "assets/collector/homedroid.jpg",
     stack: "Android · Web",
     title: "Homedroid",
     tag: "自托管",
@@ -501,7 +501,7 @@ magpie claude group/opus</code></pre>
   },
   {
     slug: "kubai-icons",
-    img: "assets/kubai.jpg",
+    img: "assets/collector/kubai.jpg",
     stack: "React · SVG",
     title: "Kubai Icons",
     tag: "设计资源",
@@ -541,7 +541,7 @@ magpie claude group/opus</code></pre>
   },
   {
     slug: "stylekit",
-    img: "assets/stylekit.jpg",
+    img: "assets/collector/stylekit.jpg",
     stack: "Next.js",
     title: "StyleKit",
     tag: "设计资源",
@@ -579,7 +579,7 @@ magpie claude group/opus</code></pre>
   },
   {
     slug: "react-bits",
-    img: "assets/reactbits.jpg",
+    img: "assets/collector/reactbits.jpg",
     stack: "React · TS",
     title: "React Bits",
     tag: "前端",

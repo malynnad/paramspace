@@ -6,7 +6,7 @@
 
   var PS = window.PS;
 
-  var PORTRAIT_SRC = "assets/oldman-cutout.png";
+  var PORTRAIT_SRC = "assets/about/oldman-cutout.png";
 
   function renderAbout() {
     document.title = "关于 · ParamSpace";
